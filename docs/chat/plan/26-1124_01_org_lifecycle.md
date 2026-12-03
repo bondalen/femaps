@@ -2,19 +2,20 @@
 
 **Чат:** 26-1124_01_org_lifecycle  
 **Дата создания:** 2026-11-24  
-**Последнее обновление:** 2026-11-27  
-**Версия плана:** 0.4.9  
-**Статус:** 🔶 in-progress — имена ✅ (`018`/`019` brandenburg); ‖ `org_num` / `brandenburg`⊂DE ☐; 2.4 ⏸  
+**Последнее обновление:** 2026-12-03  
+**Версия плана:** 0.5.5  
+**Статус:** 🔶 in-progress — ★ **3.3+** `part_of`; итер. **0.5 ✅** (1.8); `023` sweden ✅; связи v0 ✅; 2.4 ⏸  
 
 **Стек:** PostgreSQL 16 / PostGIS — `maps_db`, schema **`org`**, порт **5434** (геометрия не используется).  
 **Источник каркаса:** MS SQL `FishEye` / `FishEye_prod_noM6`, `ags.rgTax*` / `rgTaxReor*` (Cursor DBHub).  
 **Канон решений:** [docs/org/26-1124_org_lifecycle_iteration0.md](../../org/26-1124_org_lifecycle_iteration0.md)  
 **ER ЖЦ:** [docs/org/26-1124_org_lifecycle_er.md](../../org/26-1124_org_lifecycle_er.md)  
-**ER имён (1.8):** [docs/org/26-1127_org_name.md](../../org/26-1127_org_name.md)  
+**ER имён (1.8 база):** [docs/org/26-1127_org_name.md](../../org/26-1127_org_name.md)  
+**ER имён (0.5 закрытие):** [docs/org/26-1203_org_names.md](../../org/26-1203_org_names.md) — `valid_to`, matrix  
 **DAG титулов:** [docs/org/26-1127_name_form_title_tree.md](../../org/26-1127_name_form_title_tree.md)  
 **DDL:** [scripts/sql/013_org_lifecycle.sql](../../../scripts/sql/013_org_lifecycle.sql)  
 **Предыстория форм:** [sovereign_transformation.md](../../org/sovereign_transformation.md) · [sovereign_class_diagram.md](../../org/sovereign_class_diagram.md)  
-**Соседний контур имён:** [26-1029_01_states_orgs.md](26-1029_01_states_orgs.md) (фаза A `name_form` — стык через 1.8)
+**Соседний контур имён (полки):** [26-1029_01_states_orgs.md](26-1029_01_states_orgs.md) — фаза A `name_form` / ★1.1.3; **не** матрица титулов лица
 
 Остальные разделы (§1, §3–§5) — **детализация** дерева §2. Правки **порядка и состава** сначала в §2.
 
@@ -37,6 +38,14 @@
 2. Convert = same id зафиксирован в доке и схеме (нет `org_reor_trans`). ✅  
 3. На данных: Австрия → Германия через `org_reor_acqui` (не только дата на лице). ✅  
 4. Нет Membership / occupation / налоговых полей в этом DDL. ✅  
+
+### Критерий закрытия итерации 0.5 (узел ★ 1.8) — ✅ 2026-12-03
+
+1. База: периоды формулы + имена × язык × kind + опц. номер; стык с `name_form` (`018`/`019`, 26-1127). ✅  
+2. Интервалы: `valid_to` NULL → LEAD + потолок; `valid_to` NOT NULL → явное сужение (`020`). ✅  
+3. Представление: `org_name_matrix` / `org_name_matrix_all` (`021`). ✅  
+4. Приёмка: `brandenburg` + `accept_num_demo` (`022`); seed `sweden` (`023`). ✅  
+5. Канон чтения периодов имён — только matrix ([26-1203](../../org/26-1203_org_names.md) §7). ✅  
 
 ### Вне scope
 
@@ -93,17 +102,27 @@ DSN remote: `postgresql://maps_user:maps_pass@10.7.0.3:5434/maps_db`.
 │  ├─ 1.5 Convert = same id (без Trans)                        ✅
 │  ├─ 1.6 Deferred triggers assert_org_reor_consistency        ✅
 │  ├─ 1.7 Seed AT→DE в 013 (1938-03-13, reor_acqui)            ✅
-│  ├─ 1.8 Имена под id (стык name_form)                        🔶 ★
+│  ├─ 1.8 Имена под org.id + матрица                           ✅ 2026-12-03 → итер. 0.5
+│  │  │   стык name_form; ≠ дерево полок (26-1029 / 1.1.3)
+│  │  │   база: 26-1127; закрытие: 26-1203
 │  │  ├─ 1.8.1 ER org_name_form / org_name / org_num           ✅ 2026-11-27
-│  │  │        · док: 26-1127_org_name.md; только valid_from
-│  │  │        · num INT; имя строки опционально (композит полка+num)
+│  │  │        · 26-1127; valid_from-only v0
 │  │  ├─ 1.8.2 DDL + VIEW effective + seed DE/AT/JP            ✅ 2026-11-27
-│  │  │        · scripts/sql/018_org_name.sql applied
+│  │  │        · 018_org_name.sql
 │  │  ├─ 1.8.3 DAG титулов (княз./герц./mark/freistaat)        ✅ 2026-11-27
 │  │  │        · 019: name_form + labels + edges
-│  │  ├─ 1.8.4 Имена brandenburg на новом DAG                  ✅ 2026-11-27
+│  │  ├─ 1.8.4 Имена brandenburg на DAG                        ✅ 2026-11-27
 │  │  │        · mark→electorate→kingdom→freistaat; full+short
-│  │  └─ 1.8.5 Прецедент org_num (округ / дивизия)             ☐ ‖
+│  │  ├─ 1.8.5 optional valid_to + *_effective                 ✅ 2026-12-03
+│  │  │        · 020; LEAST(LEAD, valid_to); form.valid_to ⏸
+│  │  ├─ 1.8.6 Матрица имён                                    ✅ 2026-12-03
+│  │  │        · 021: org_name_matrix + matrix_all; открытый to NULL
+│  │  ├─ 1.8.7 Приёмка num-revoke                              ✅ 2026-12-03
+│  │  │        · 022 accept_num_demo; VERIFY brandenburg
+│  │  ├─ 1.8.8 Seed sweden (org+имена, без rel)                ✅ 2026-12-03
+│  │  │        · 023 + docs/examples/Sweden.md; язык sv
+│  │  └─ 1.8.9 Документы / план                                ✅ 2026-12-03
+│  │        · ★ → 3.3+
 │  ├─ 1.9 Apply 013 на maps_db + VERIFY                        ✅ 2026-11-25
 │  │  ├─ 1.9.1 TCP/auth maps_db @ 10.7.0.3:5434                ✅
 │  │  ├─ 1.9.2 node/pg apply 013_org_lifecycle.sql             ✅
@@ -121,9 +140,11 @@ DSN remote: `postgresql://maps_user:maps_pass@10.7.0.3:5434/maps_db`.
 │  │      · saxon_east(929) Separ→brandenburg; Acqui Лужицы 1816
 │  │      · prussia_duchy part_of brandenburg с 1701-01-18
 │  │      · DivisAcqu север ВП → ussr 1945-08-02 (Польша позже)
-│  ├─ 2.3+ Далее прецеденты (по мере имён/связей)              ☐ ‖
+│  ├─ 2.3+ Далее прецеденты (по мере имён/связей)              🔶 ‖
+│  │      · brandenburg линия/имена — ✅ 017/019
+│  │      · sweden имена — ✅ 023
 │  └─ 2.4 Sync sovereign_class_diagram ↔ DDL                   ⏸ рано
-│        · после DDL имён и org_rel / Membership
+│        · после закрытия 1.8 и org_rel / Membership
 │
 ├─ 3. Длящиеся связи между org                                 🔶 v0 ✅
 │  │   Membership / org_rel (часть–целое); ≠ Reor
@@ -156,10 +177,12 @@ DSN remote: `postgresql://maps_user:maps_pass@10.7.0.3:5434/maps_db`.
 3. **Двусторонняя целостность** — вариант A (ER §4.1).  
 4. **`org` шире суверена**; `org_type` — позже.  
 5. **convert = same id.**  
-6. **`name_form`** — соседний контур, не кодирует absorb.  
+6. **`name_form`** — соседний контур полок UI, не кодирует absorb; **титулы лица** — `org_name*` (1.8).  
 7. **Горизонт:** `frm=1.0` обрезает регресс предков; Separ — когда нужны два живых id.  
 8. **Календарь A:** `frm_date`/`trm_date` только григориан (пролептический); исходник в `note`.  
-9. Правки порядка — сначала дерево §2.
+9. **Интервалы имён/номеров:** `valid_to` — явное сужение; без него — цепочка LEAD + потолок.  
+10. **Чтение периодов имён** — только `org_name_matrix` ([26-1203](../../org/26-1203_org_names.md) §7); `*_effective` — внутренние.  
+11. Правки порядка — сначала дерево §2.
 
 ---
 
@@ -183,13 +206,20 @@ DSN remote: `postgresql://maps_user:maps_pass@10.7.0.3:5434/maps_db`.
 | [26-1127_name_form_title_tree.md](../../org/26-1127_name_form_title_tree.md) | DAG самоназваний: княз./герц./марка/Freistaat |
 | [018_org_name.sql](../../../scripts/sql/018_org_name.sql) | DDL имён + VIEW + seed DE/AT/JP |
 | [019_name_form_titles_brandenburg.sql](../../../scripts/sql/019_name_form_titles_brandenburg.sql) | seed DAG титулов + имена brandenburg |
+| [26-1203_org_names.md](../../org/26-1203_org_names.md) | ER имён 0.5: valid_to + matrix |
+| [020_org_names_valid_to.sql](../../../scripts/sql/020_org_names_valid_to.sql) | `valid_to` + `*_effective` |
+| [021_org_name_matrix.sql](../../../scripts/sql/021_org_name_matrix.sql) | `org_name_matrix` + `org_name_matrix_all` |
+| [022_org_accept_num.sql](../../../scripts/sql/022_org_accept_num.sql) | приёмка: `accept_num_demo` |
+| [023_org_sweden_names.sql](../../../scripts/sql/023_org_sweden_names.sql) | Sweden: org+имена (без rel) |
+| [docs/examples/Sweden.md](../../examples/Sweden.md) | канон разбора Швеции |
 
 ---
 
 ## 5. Следующий конкретный шаг
 
-‖ **1.8.5** — прецедент `org_num`; **3.3+** — `brandenburg` ⊂ `germany`; Польша DivisAcqu.  
-**2.4** class sync — после стабилизации имён.
+★ **3.3+** — `brandenburg` ⊂ `germany` (и др. `part_of`; жёсткие CHECK по мере нужды).  
+**2.4** class sync — после накопления прецедентов связей.  
+‖ **2.3+** — дальнейшие прецеденты ЖЦ по мере надобности.
 
 ---
 
@@ -213,3 +243,7 @@ DSN remote: `postgresql://maps_user:maps_pass@10.7.0.3:5434/maps_db`.
 | 2026-11-27 | Apply `018` OK; seed full DE/AT/JP; план 0.4.7; ★ → 1.8.3 / 3.3+. |
 | 2026-11-27 | Эскиз DAG титулов (+герцогства); покрытие brandenburg; план 0.4.8. |
 | 2026-11-27 | Apply `019` OK; DAG + имена brandenburg 965…1947; план 0.4.9. |
+| 2026-12-03 | ★**1.8.5–1.8.9 ✅**: `020` valid_to; `021` matrix; `022` accept_num; `023` sweden; итер. **0.5 закрыта**; план **0.5.5**; ★ → 3.3+. |
+| 2026-12-03 | Matrix: `name_form_label`; `period_to_exclusive`/`inclusive`; открытый `to_*` NULL для живых org. |
+| 2026-12-03 | Нумерация SQL сверена с origin: база имён = `018`/`019`; инкремент 0.5 = `020`–`023` (без коллизий с `017` brandenburg). |
+| 2026-12-03 | Документация в git: 26-1203, examples/; план 0.5.5. |

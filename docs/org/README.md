@@ -14,10 +14,13 @@
 | [26-1106_sovereign_relation_discussion.md](26-1106_sovereign_relation_discussion.md) | Черновик: `SovereignRelation` (вертикаль/горизонталь), Membership, оккупация |
 | [26-1124_org_lifecycle_iteration0.md](26-1124_org_lifecycle_iteration0.md) | Канон итерации 0 (**закрыта**): `org` + ЖЦ + `Reor*`; convert = same id |
 | [26-1124_org_lifecycle_er.md](26-1124_org_lifecycle_er.md) | ER Postgres: лицо + frm/trm + Reor*; прецеденты AT→DE, Japan |
-| [26-1127_org_name.md](26-1127_org_name.md) | ER имён под `org`: периоды формулы, опц. строки, `org_num` (INT) |
+| [26-1127_org_name.md](26-1127_org_name.md) | ER имён под `org` (база 1.8): периоды формулы, опц. строки, `org_num` |
 | [26-1127_name_form_title_tree.md](26-1127_name_form_title_tree.md) | DAG самоназваний: княжество/герцогство/марка/Freistaat |
+| [26-1203_org_names.md](26-1203_org_names.md) | ER имён 0.5: **канон чтения = `org_name_matrix`**; `valid_to` |
 | `scripts/sql/018_org_name.sql` | DDL `org_name_*` + effective VIEW + seed DE/AT/JP |
 | `scripts/sql/019_name_form_titles_brandenburg.sql` | Seed DAG титулов + периоды/имена brandenburg |
+| `scripts/sql/020`–`023` | `valid_to` + matrix + accept_num + `sweden` |
+| [docs/examples/](../examples/README.md) | Институциональные разборы → seed (Sweden → `023`) |
 | `scripts/sql/010_org_name_forms.sql` | DDL `name_form` / legacy sovereign |
 | `scripts/sql/013_org_lifecycle.sql` | DDL ЖЦ `org` + Reor* + seed AT/DE/JP |
 | `scripts/sql/014_org_precedents_kievan_line.sql` | Seed kiev→vladimir→moscow (Separ/Absorb); календарь A |
@@ -146,6 +149,10 @@ sovereign_name_form      — суверен × name_form × [valid_from, valid_t
 | VIEW / функция «дерево для языка L» | планируется |
 | Словарь трансформаций (аналог ЮЛ) | зафиксирован в [sovereign_transformation.md](sovereign_transformation.md) |
 | Итерация 0: DDL лица + `Reor*` | ✅ applied `maps_db` 2026-11-25; seed AT→DE + `japan`; [канон](26-1124_org_lifecycle_iteration0.md) · [ER](26-1124_org_lifecycle_er.md) · [`013`](../../scripts/sql/013_org_lifecycle.sql) |
+| `org_rel` / `part_of` v0 | ✅ [`015`](../../scripts/sql/015_org_rel.sql) · [26-1126](26-1126_org_rel.md) |
+| Brandenburg линия + имена | ✅ `017` + `019` (applied `maps_db`) |
+| Итерация 0.5: `valid_to` + matrix | ✅ закрыта 2026-12-03 (`020`–`022`, [26-1203](26-1203_org_names.md)); канон чтения — **только** `org_name_matrix` |
+| Seed Sweden (org+имена, без rel) | ✅ `023` + [Sweden.md](../examples/Sweden.md); язык `sv` |
 | Таблицы ВС / коалиций | позже, тот же schema `org` (`org_type`); ЖЦ общий |
 
 ---

@@ -1,6 +1,7 @@
 # ER: имена `org` (итерация 1.8 / 0.5) — решения
 
 **Статус:** DDL+seed applied на `maps_db` 2026-11-27 (`018_org_name.sql`); VERIFY DE/AT/JP OK.  
+**Закрытие 0.5 (2026-12-03):** `valid_to` + `org_name_matrix` — [26-1203_org_names.md](26-1203_org_names.md) (`020`–`023`).  
 **DDL:** [`018_org_name.sql`](../../scripts/sql/018_org_name.sql).  
 **План:** [26-1124_01_org_lifecycle.md](../chat/plan/26-1124_01_org_lifecycle.md) §2 / 1.8.  
 **Дерево формул (без ломки):** [README.md](README.md), [26-1102_presentation_sketch.md](26-1102_presentation_sketch.md), DDL `010`–`012`.  

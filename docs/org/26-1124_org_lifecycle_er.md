@@ -7,7 +7,7 @@
 **Прецеденты Русь:** [26-1125_google_org_chat.md](../26-1125_google_org_chat.md).
 
 **Объём этого документа:** лицо + справочники frm/trm + таблицы реорганизации.  
-**Имена под `org`:** [26-1127_org_name.md](26-1127_org_name.md) (итерация 1.8; DDL отдельно).  
+**Имена под `org`:** [26-1127_org_name.md](26-1127_org_name.md) (база 1.8) · [26-1203_org_names.md](26-1203_org_names.md) (`valid_to` + matrix).  
 **Вне объёма этого файла:** Membership / `part_of` ([26-1126_org_rel.md](26-1126_org_rel.md)), оккупация, `org_type`; legacy `org.sovereign` не трогаем.
 
 ---
@@ -301,6 +301,18 @@ Seed AT/DE/JP — в [`013_org_lifecycle.sql`](../../scripts/sql/013_org_lifecyc
 `frm` Восточной марки = середина ~929 (Legatio Зигфрида, тот же аппарат). Кенигсберг после 1701 — провинция (rel), не Absorb. Польская доля раздела — позже.  
 SQL: [`017_org_brandenburg_line.sql`](../../scripts/sql/017_org_brandenburg_line.sql).
 
+
+### 5.5. Sweden — только лицо + имена (`023`)
+
+| факт | где |
+|------|-----|
+| `sweden`, `frm=1.0`, `frm_date=1164-08-05`, trm NULL | `org.org` |
+| один период `name_form=kingdom` с frm | `org_name_form` |
+| сквозной политоним full/short × sv/en/de/ru | `org_name` |
+| без `org_rel` / Separ / уний в этом seed | — |
+
+Канон разбора: [docs/examples/Sweden.md](../examples/Sweden.md). Титул главы до 1973 и унии — вне `org_name` / вне `023`. SQL: [`023_org_sweden_names.sql`](../../scripts/sql/023_org_sweden_names.sql).
+
 ---
 
 ## 6. Решения по открытым пунктам (2026-11-25…26)
@@ -320,3 +332,6 @@ SQL: [`017_org_brandenburg_line.sql`](../../scripts/sql/017_org_brandenburg_line
 | Apply `014` | ✅ `maps_db` 2026-11-26 |
 | Бранденбург / Кенигсберг | `017`: Separ+Acqui+DivisAcqu→ussr; `part_of` с 1701-01-18 |
 | Apply `017` | ✅ `maps_db` 2026-11-26 |
+| Имена 1.8 база | ✅ `018`/`019` + 26-1127 (2026-11-27) |
+| Имена 0.5 matrix/`valid_to` | ✅ `020`–`022` + 26-1203 (2026-12-03) |
+| Sweden имена | ✅ `023` (org+kingdom сквозной; без rel); example Sweden.md |
