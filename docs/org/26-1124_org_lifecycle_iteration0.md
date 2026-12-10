@@ -1,11 +1,11 @@
 # Итерация 0: жизненный цикл `org` (правопреемство)
 
-**Статус:** итерация 0 **закрыта по критерию** (2026-11-25): DDL+triggers applied на `maps_db`, AT→DE + Japan на данных.  
-**План чата:** [26-1124_01_org_lifecycle.md](../chat/plan/26-1124_01_org_lifecycle.md)  
-**ER Postgres:** [26-1124_org_lifecycle_er.md](26-1124_org_lifecycle_er.md)  
-**DDL:** [`scripts/sql/013_org_lifecycle.sql`](../../scripts/sql/013_org_lifecycle.sql)  
-**Источник каркаса:** `FishEye` / `ags.rgTax*` / особенно `rgTaxReor*` (метафора ЮЛ, не норма международного права).  
-**Смежное:** [sovereign_transformation.md](sovereign_transformation.md), [sovereign_class_diagram.md](sovereign_class_diagram.md), эскиз `org_*` (PDF 26-1123), [26-1106_sovereign_relation_discussion.md](26-1106_sovereign_relation_discussion.md).
+**Статус:** итерация 0 **закрыта** (2026-11-25). С 2026-12-10 канон ЖЦ сменён на **CTI A** — [26-1210_org_lifecycle_cti.md](26-1210_org_lifecycle_cti.md) · [ADR 002](../project/decisions/002-org-cti-real-temp.md).  
+Этот документ — **решения итерации 0** (исторический канон); ER as-built — [26-1124_org_lifecycle_er.md](26-1124_org_lifecycle_er.md) (**legacy**).  
+**План чата:** [26-1124](../development/notes/chats/chat-plan/chat-plan-26-1124-org-lifecycle.md)  
+**DDL итерации 0:** [`013_org_lifecycle.sql`](../../scripts/sql/org/013_org_lifecycle.sql) (база; поверх — `024`–`027`)  
+**Источник каркаса:** `FishEye` / `ags.rgTax*` / `rgTaxReor*` (метафора ЮЛ).  
+**Смежное:** [sovereign_transformation.md](sovereign_transformation.md), [sovereign_class_diagram.md](sovereign_class_diagram.md).
 
 ---
 
@@ -90,7 +90,7 @@
 
 **Календарь (вариант A, 2026-11-26):** `frm_date` / `trm_date` хранятся только как **григорианские** (пролептические) `date`; юлианский/условный исходник — в `note`; пересчёт при вводе. См. ER §4.2.
 
-**Линия Русь (seed `014`, к apply):** `kiev` (1.0 / 862-09-08) → Separ `vladimir` (988-07-01) → Separ `moscow` (1263-11-14); Absorb `vladimir`→`moscow` (1389-05-19); закрытие `kiev` упрощённо Absorb→`moscow` (1793-04-24 гр. = 13.04.1793 юл.). Обсуждение: [26-1125_google_org_chat.md](../26-1125_google_org_chat.md). Class-диаграмму синхронизировать с реляцией — шаг плана 2.4.
+**Линия Русь (seed `014`, к apply):** `kiev` (1.0 / 862-09-08) → Separ `vladimir` (988-07-01) → Separ `moscow` (1263-11-14); Absorb `vladimir`→`moscow` (1389-05-19); закрытие `kiev` упрощённо Absorb→`moscow` (1793-04-24 гр. = 13.04.1793 юл.). Обсуждение: [26-1125_google_org_chat.md](../archive/chats/26-1125_google_org_chat.md). Class-диаграмму синхронизировать с реляцией — шаг плана 2.4.
 
 ---
 

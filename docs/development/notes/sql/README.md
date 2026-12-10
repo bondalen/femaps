@@ -1,0 +1,42 @@
+# SQL-пакеты (индекс)
+
+Скрипты apply: [`scripts/sql/org/`](../../../../scripts/sql/org/) · [`scripts/sql/maps/`](../../../../scripts/sql/maps/).  
+Канон модели: [`docs/org/`](../../../org/README.md).  
+Подробные README пакетов (стенд / дата / VERIFY) — по мере надобности в подкаталогах `notes/sql/<slug>/`.
+
+## org (`maps_db`, schema `org`)
+
+| № | Файл | Назначение | Канон / план |
+|---|------|------------|--------------|
+| 010 | `010_org_name_forms.sql` | DDL name_form | [1029](../chats/chat-plan/chat-plan-26-1029-states-orgs.md) |
+| 011 | `011_org_name_form_edge_label.sql` | edge + label | |
+| 012 | `012_org_name_forms_seed_v0.sql` | seed v0 | [1102](../../../org/26-1102_presentation_sketch.md) |
+| 013 | `013_org_lifecycle.sql` | ЖЦ + Reor* + AT/DE/JP | [1124](../chats/chat-plan/chat-plan-26-1124-org-lifecycle.md) |
+| 014 | `014_org_precedents_kievan_line.sql` | kiev→moscow | |
+| 015 | `015_org_rel.sql` | org_rel part_of | [1126](../../../org/26-1126_org_rel.md) |
+| 016 | `016_org_ussr_moscow_rel.sql` | ussr/moscow rel | |
+| 017 | `017_org_brandenburg_line.sql` | brandenburg line | |
+| 018 | `018_org_name.sql` | org_name* | [1127](../../../org/26-1127_org_name.md) |
+| 019 | `019_name_form_titles_brandenburg.sql` | DAG титулов | |
+| 020 | `020_org_names_valid_to.sql` | valid_to | [1203](../../../org/26-1203_org_names.md) |
+| 021 | `021_org_name_matrix.sql` | matrix | |
+| 022 | `022_org_accept_num.sql` | accept_num demo | |
+| 023 | `023_org_sweden_names.sql` | sweden names | [Sweden](../../../examples/Sweden.md) |
+| 024 | `024_org_cti_tables.sql` | CTI real/temp + create/end DDL | [ADR 002](../../../project/decisions/002-org-cti-real-temp.md) · [migration](../chats/chat-plan/notes/note-26-1210-org-cti-migration.md) |
+| 025 | `025_org_cti_backfill.sql` | backfill из frm/trm + Reor* | |
+| 026 | `026_org_cti_integrity.sql` | sync create/end → org.frm/trm | |
+| 027 | `027_org_life_view.sql` | VIEW `org_life` | |
+
+Порядок: возрастание номеров; не применять `018+` без `013`/`015` по зависимостям плана.  
+`024`–`027` требуют `013`+seed; **не** DROP `org_reor_*` в этих пакетах (P6 позже).
+
+## maps (railways / пилот)
+
+| № | Файл | Назначение |
+|---|------|------------|
+| 001 | `001_create_railways.sql` | таблица railways |
+| 002 | `002_railways_defaults_for_archaeotrace.sql` | defaults |
+| 003 | `003_railways_insert_trigger.sql` | trigger |
+| 004 | `004_fix_archaeotrace_crs.sql` | CRS fix |
+
+План установки: [0526](../chats/chat-plan/chat-plan-26-0526-install.md) · задача `0004`.

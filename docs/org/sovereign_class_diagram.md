@@ -1,3 +1,7 @@
+<!-- LEGACY: LEGACY class-sketch; действующий ER — 26-1124_org_lifecycle_er.md / 26-1126_org_rel.md -->
+
+> **Legacy.** LEGACY class-sketch; действующий ER — 26-1124_org_lifecycle_er.md / 26-1126_org_rel.md
+
 # Схема классов: суверен — жизненный цикл и связи
 
 **Статус:** рабочий эскиз; фиксируем **по сегментам**.  

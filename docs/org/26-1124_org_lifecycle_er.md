@@ -1,14 +1,15 @@
 # ER: жизненный цикл `org` и правопреемство (итерация 0)
 
-**Статус:** схема + DDL applied на `maps_db@10.7.0.3:5434`; seed AT→DE + `japan`; Киев–Владимир–Москва (`014`); Бранденбургская линия — **`017` applied 2026-11-26** (VERIFY OK).  
-**План чата:** [26-1124_01_org_lifecycle.md](../chat/plan/26-1124_01_org_lifecycle.md)  
-**Канон решений:** [26-1124_org_lifecycle_iteration0.md](26-1124_org_lifecycle_iteration0.md)  
+**Статус:** **legacy as-built** (с 2026-12-10). Канон записи ЖЦ — [26-1210_org_lifecycle_cti.md](26-1210_org_lifecycle_cti.md) (CTI + create/end).  
+Таблицы `org_reor_*` ещё в БД (read-only до P6 DROP); справочники frm/trm и seed лиц сохранены.  
+**План чата (история):** [26-1124](../development/notes/chats/chat-plan/chat-plan-26-1124-org-lifecycle.md)  
+**Канон решений итерации 0:** [26-1124_org_lifecycle_iteration0.md](26-1124_org_lifecycle_iteration0.md)  
 **Источник каркаса:** MS SQL `FishEye_prod_noM6` / `ags.rgTax*` / `ags.rgTaxReor*` (снято 2026-11-24).  
-**Прецеденты Русь:** [26-1125_google_org_chat.md](../26-1125_google_org_chat.md).
+**Прецеденты Русь:** [26-1125_google_org_chat.md](../archive/chats/26-1125_google_org_chat.md).
 
-**Объём этого документа:** лицо + справочники frm/trm + таблицы реорганизации.  
-**Имена под `org`:** [26-1127_org_name.md](26-1127_org_name.md) (база 1.8) · [26-1203_org_names.md](26-1203_org_names.md) (`valid_to` + matrix).  
-**Вне объёма этого файла:** Membership / `part_of` ([26-1126_org_rel.md](26-1126_org_rel.md)), оккупация, `org_type`; legacy `org.sovereign` не трогаем.
+**Объём этого документа (архив модели):** лицо + frm/trm + `org_reor_*`.  
+**Имена под `org`:** [26-1127_org_name.md](26-1127_org_name.md) · [26-1203_org_names.md](26-1203_org_names.md).  
+**Вне объёма:** Membership ([26-1126_org_rel.md](26-1126_org_rel.md)); legacy `org.sovereign` не трогаем.
 
 ---
 
@@ -208,7 +209,7 @@ erDiagram
    - вариант B (method только из ребра) для итерации 0 **отклонён**;  
    - SQL-функции API (`org_absorb` / …) — позже, дополнением, не заменой ограничений.
 
-DDL: [`scripts/sql/013_org_lifecycle.sql`](../../scripts/sql/013_org_lifecycle.sql).
+DDL: [`scripts/sql/org/013_org_lifecycle.sql`](../../scripts/sql/org/013_org_lifecycle.sql).
 
 ### 4.1. Матрица «method требует ребра»
 
@@ -274,7 +275,7 @@ DELETE/UPDATE ребра не должен оставлять method на лиц
 
 `frm_date` — **легендарный учётный якорь** (Дзимму / National Foundation Day), не научная дата основания. Коды `2.1` / `2.1.0` на лице для гос. convert **не ставим**.
 
-Seed AT/DE/JP — в [`013_org_lifecycle.sql`](../../scripts/sql/013_org_lifecycle.sql).
+Seed AT/DE/JP — в [`013_org_lifecycle.sql`](../../scripts/sql/org/013_org_lifecycle.sql).
 
 ### 5.3. Линия Киев → Владимир → Москва (к apply: `014`)
 
@@ -285,11 +286,11 @@ Seed AT/DE/JP — в [`013_org_lifecycle.sql`](../../scripts/sql/013_org_lifecyc
 | `moscow` | `2.4` | `1263-11-14` | null | null | Separ из `vladimir`; acquiring |
 
 Закрытие `kiev`: исторически divis+acqu (поветы → КН и ИзГ); на этапе 0 сведено к **одному Absorb→`moscow`** с пометкой в `note` (cutoff, без ЖЦ принимающих).  
-`part_of` / Орда / Литва / Польша — не в этом seed. SQL: [`014_org_precedents_kievan_line.sql`](../../scripts/sql/014_org_precedents_kievan_line.sql).
+`part_of` / Орда / Литва / Польша — не в этом seed. SQL: [`014_org_precedents_kievan_line.sql`](../../scripts/sql/org/014_org_precedents_kievan_line.sql).
 
 ### 5.4. Бранденбургская линия (`017`)
 
-Источник: [26-1126_google_org_chat.md](../26-1126_google_org_chat.md).
+Источник: [26-1126_google_org_chat.md](../archive/chats/26-1126_google_org_chat.md).
 
 | code | frm | frm_date | trm | trm_date | Reor / rel |
 |------|-----|----------|-----|----------|------------|
@@ -299,7 +300,7 @@ Seed AT/DE/JP — в [`013_org_lifecycle.sql`](../../scripts/sql/013_org_lifecyc
 | `east_prussia_ussr` | `2.6` | `1945-08-02` | `2.6.2` | `1945-08-02` | промежуточный DivisAcqu |
 
 `frm` Восточной марки = середина ~929 (Legatio Зигфрида, тот же аппарат). Кенигсберг после 1701 — провинция (rel), не Absorb. Польская доля раздела — позже.  
-SQL: [`017_org_brandenburg_line.sql`](../../scripts/sql/017_org_brandenburg_line.sql).
+SQL: [`017_org_brandenburg_line.sql`](../../scripts/sql/org/017_org_brandenburg_line.sql).
 
 
 ### 5.5. Sweden — только лицо + имена (`023`)
@@ -311,7 +312,7 @@ SQL: [`017_org_brandenburg_line.sql`](../../scripts/sql/017_org_brandenburg_line
 | сквозной политоним full/short × sv/en/de/ru | `org_name` |
 | без `org_rel` / Separ / уний в этом seed | — |
 
-Канон разбора: [docs/examples/Sweden.md](../examples/Sweden.md). Титул главы до 1973 и унии — вне `org_name` / вне `023`. SQL: [`023_org_sweden_names.sql`](../../scripts/sql/023_org_sweden_names.sql).
+Канон разбора: [docs/examples/Sweden.md](../examples/Sweden.md). Титул главы до 1973 и унии — вне `org_name` / вне `023`. SQL: [`023_org_sweden_names.sql`](../../scripts/sql/org/023_org_sweden_names.sql).
 
 ---
 

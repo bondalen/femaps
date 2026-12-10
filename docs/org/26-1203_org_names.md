@@ -1,9 +1,9 @@
 # ER: имена под `org.id` (итерация 0.5)
 
 **Статус:** итерация **0.5 закрыта** (1.8.5–1.8.9 ✅, 2026-12-03); seed **Sweden** (`023`).  
-**База 1.8:** [26-1127_org_name.md](26-1127_org_name.md) · DDL [`018`](../../scripts/sql/018_org_name.sql) / [`019`](../../scripts/sql/019_name_form_titles_brandenburg.sql).  
-**План:** [26-1124_01_org_lifecycle.md](../chat/plan/26-1124_01_org_lifecycle.md).  
-**Инкремент 0.5:** [`020`](../../scripts/sql/020_org_names_valid_to.sql) `valid_to` · [`021`](../../scripts/sql/021_org_name_matrix.sql) matrix · [`022`](../../scripts/sql/022_org_accept_num.sql) accept · [`023`](../../scripts/sql/023_org_sweden_names.sql) sweden.  
+**База 1.8:** [26-1127_org_name.md](26-1127_org_name.md) · DDL [`018`](../../scripts/sql/org/018_org_name.sql) / [`019`](../../scripts/sql/org/019_name_form_titles_brandenburg.sql).  
+**План:** [26-1124_01_org_lifecycle.md](../development/notes/chats/chat-plan/chat-plan-26-1124-org-lifecycle.md).  
+**Инкремент 0.5:** [`020`](../../scripts/sql/org/020_org_names_valid_to.sql) `valid_to` · [`021`](../../scripts/sql/org/021_org_name_matrix.sql) matrix · [`022`](../../scripts/sql/org/022_org_accept_num.sql) accept · [`023`](../../scripts/sql/org/023_org_sweden_names.sql) sweden.  
 **Полки UI:** соседний контур [`name_form`](README.md) / план 26-1029 ★1.1.3 — **не** эта матрица титулов.  
 **ЖЦ / Reor:** [26-1124_org_lifecycle_er.md](26-1124_org_lifecycle_er.md). **Связи:** [26-1126_org_rel.md](26-1126_org_rel.md) (образец сужения границ).  
 **Примеры анализа:** [docs/examples/](../examples/README.md).

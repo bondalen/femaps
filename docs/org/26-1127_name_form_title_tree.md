@@ -1,10 +1,10 @@
 # Эскиз расширения `name_form`: дерево **самоназваний** (титульных формул)
 
 **Статус:** seed applied на `maps_db` 2026-11-27 (`019_name_form_titles_brandenburg.sql`); VERIFY brandenburg 965…1947 OK.  
-**SQL:** [`019_name_form_titles_brandenburg.sql`](../../scripts/sql/019_name_form_titles_brandenburg.sql).  
+**SQL:** [`019_name_form_titles_brandenburg.sql`](../../scripts/sql/org/019_name_form_titles_brandenburg.sql).  
 **Контур:** ярлыки официального **наименования**, не форма государственного устройства и не ЖЦ (`org_reor_*` / конституция).  
 **Стык:** периоды на `org` — [26-1127_org_name.md](26-1127_org_name.md); канон туннелей v0 — [26-1102_presentation_sketch.md](26-1102_presentation_sketch.md) (ветка empire/reich **сохраняется**).  
-**План:** [26-1124_01_org_lifecycle.md](../chat/plan/26-1124_01_org_lifecycle.md) (покрытие имён `brandenburg` и др.).
+**План:** [26-1124_01_org_lifecycle.md](../development/notes/chats/chat-plan/chat-plan-26-1124-org-lifecycle.md) (покрытие имён `brandenburg` и др.).
 
 ---
 

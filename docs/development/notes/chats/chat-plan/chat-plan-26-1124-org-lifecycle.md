@@ -1,21 +1,25 @@
 # План: жизненный цикл `org` и правопреемство (от `rgTax`)
 
 **Чат:** 26-1124_01_org_lifecycle  
+**Путь:** `docs/development/notes/chats/chat-plan/chat-plan-26-1124-org-lifecycle.md`  
 **Дата создания:** 2026-11-24  
-**Последнее обновление:** 2026-12-03  
+**Последнее обновление:** 2026-12-10  
 **Версия плана:** 0.5.5  
 **Статус:** 🔶 in-progress — ★ **3.3+** `part_of`; итер. **0.5 ✅** (1.8); `023` sweden ✅; связи v0 ✅; 2.4 ⏸  
 
+**Проект:** femaps  
+**Задача registry:** `0002` (in-progress)  
 **Стек:** PostgreSQL 16 / PostGIS — `maps_db`, schema **`org`**, порт **5434** (геометрия не используется).  
 **Источник каркаса:** MS SQL `FishEye` / `FishEye_prod_noM6`, `ags.rgTax*` / `rgTaxReor*` (Cursor DBHub).  
-**Канон решений:** [docs/org/26-1124_org_lifecycle_iteration0.md](../../org/26-1124_org_lifecycle_iteration0.md)  
-**ER ЖЦ:** [docs/org/26-1124_org_lifecycle_er.md](../../org/26-1124_org_lifecycle_er.md)  
-**ER имён (1.8 база):** [docs/org/26-1127_org_name.md](../../org/26-1127_org_name.md)  
-**ER имён (0.5 закрытие):** [docs/org/26-1203_org_names.md](../../org/26-1203_org_names.md) — `valid_to`, matrix  
-**DAG титулов:** [docs/org/26-1127_name_form_title_tree.md](../../org/26-1127_name_form_title_tree.md)  
-**DDL:** [scripts/sql/013_org_lifecycle.sql](../../../scripts/sql/013_org_lifecycle.sql)  
-**Предыстория форм:** [sovereign_transformation.md](../../org/sovereign_transformation.md) · [sovereign_class_diagram.md](../../org/sovereign_class_diagram.md)  
-**Соседний контур имён (полки):** [26-1029_01_states_orgs.md](26-1029_01_states_orgs.md) — фаза A `name_form` / ★1.1.3; **не** матрица титулов лица
+**Канон решений:** [docs/org/26-1124_org_lifecycle_iteration0.md](../../../../org/26-1124_org_lifecycle_iteration0.md)  
+**ER ЖЦ:** [docs/org/26-1124_org_lifecycle_er.md](../../../../org/26-1124_org_lifecycle_er.md)  
+**ER имён (1.8 база):** [docs/org/26-1127_org_name.md](../../../../org/26-1127_org_name.md)  
+**ER имён (0.5 закрытие):** [docs/org/26-1203_org_names.md](../../../../org/26-1203_org_names.md) — `valid_to`, matrix  
+**DAG титулов:** [docs/org/26-1127_name_form_title_tree.md](../../../../org/26-1127_name_form_title_tree.md)  
+**DDL:** [scripts/sql/013_org_lifecycle.sql](../../../../../scripts/sql/org/013_org_lifecycle.sql)  
+**Предыстория форм:** [sovereign_transformation.md](../../../../org/sovereign_transformation.md) · [sovereign_class_diagram.md](../../../../org/sovereign_class_diagram.md)  
+**Соседний контур имён (полки):** [chat-plan-26-1029](chat-plan-26-1029-states-orgs.md) (задача `0003`) — фаза A `name_form` / ★1.1.3; **не** матрица титулов лица  
+**Структура / должности / rel_type:** [chat-plan-26-1210-org-structure](chat-plan-26-1210-org-structure.md) (задача `0006`) — после Sweden_26-1210; имена вне того плана
 
 Остальные разделы (§1, §3–§5) — **детализация** дерева §2. Правки **порядка и состава** сначала в §2.
 
@@ -45,7 +49,7 @@
 2. Интервалы: `valid_to` NULL → LEAD + потолок; `valid_to` NOT NULL → явное сужение (`020`). ✅  
 3. Представление: `org_name_matrix` / `org_name_matrix_all` (`021`). ✅  
 4. Приёмка: `brandenburg` + `accept_num_demo` (`022`); seed `sweden` (`023`). ✅  
-5. Канон чтения периодов имён — только matrix ([26-1203](../../org/26-1203_org_names.md) §7). ✅  
+5. Канон чтения периодов имён — только matrix ([26-1203](../../../../org/26-1203_org_names.md) §7). ✅  
 
 ### Вне scope
 
@@ -94,7 +98,7 @@ DSN remote: `postgresql://maps_user:maps_pass@10.7.0.3:5434/maps_db`.
 │        · вариант B отклонён; API-функции — позже
 │
 ├─ 1. Итерация 0 — DDL и apply                                 ✅ 2026-11-25
-│  │   скрипт: scripts/sql/013_org_lifecycle.sql
+│  │   скрипт: scripts/sql/org/013_org_lifecycle.sql
 │  ├─ 1.1 Справочники org_frm_method / org_trm_method          ✅
 │  ├─ 1.2 Таблица org.org (frm/trm + даты + UK id+method)       ✅
 │  ├─ 1.3 org_reor_acqui / merge / divis / separ               ✅
@@ -181,7 +185,7 @@ DSN remote: `postgresql://maps_user:maps_pass@10.7.0.3:5434/maps_db`.
 7. **Горизонт:** `frm=1.0` обрезает регресс предков; Separ — когда нужны два живых id.  
 8. **Календарь A:** `frm_date`/`trm_date` только григориан (пролептический); исходник в `note`.  
 9. **Интервалы имён/номеров:** `valid_to` — явное сужение; без него — цепочка LEAD + потолок.  
-10. **Чтение периодов имён** — только `org_name_matrix` ([26-1203](../../org/26-1203_org_names.md) §7); `*_effective` — внутренние.  
+10. **Чтение периодов имён** — только `org_name_matrix` ([26-1203](../../../../org/26-1203_org_names.md) §7); `*_effective` — внутренние.  
 11. Правки порядка — сначала дерево §2.
 
 ---
@@ -190,28 +194,28 @@ DSN remote: `postgresql://maps_user:maps_pass@10.7.0.3:5434/maps_db`.
 
 | Путь | Роль |
 |------|------|
-| [26-1124_org_lifecycle_iteration0.md](../../org/26-1124_org_lifecycle_iteration0.md) | канон итерации 0 (закрыта) |
-| [26-1124_org_lifecycle_er.md](../../org/26-1124_org_lifecycle_er.md) | ER + матрица + прецеденты |
-| [013_org_lifecycle.sql](../../../scripts/sql/013_org_lifecycle.sql) | DDL + triggers + seed AT/DE/JP |
-| [014_org_precedents_kievan_line.sql](../../../scripts/sql/014_org_precedents_kievan_line.sql) | seed kiev/vladimir/moscow + Reor |
-| [017_org_brandenburg_line.sql](../../../scripts/sql/017_org_brandenburg_line.sql) | seed saxon_east / brandenburg / prussia_duchy + rel + DivisAcqu→ussr |
-| [26-1125_google_org_chat.md](../../26-1125_google_org_chat.md) | обсуждение непрерывности JP/Русь |
-| [26-1126_google_org_chat.md](../../26-1126_google_org_chat.md) | аппаратный легитимизм: Бранденбург / Кенигсберг / Восточная марка |
-| [sovereign_transformation.md](../../org/sovereign_transformation.md) | перечень форм |
-| [sovereign_class_diagram.md](../../org/sovereign_class_diagram.md) | классы сегментов 1–3 |
-| [26-1106_sovereign_relation_discussion.md](../../org/26-1106_sovereign_relation_discussion.md) | черновик Membership/оккупация |
-| [26-1126_org_rel.md](../../org/26-1126_org_rel.md) | ER связей v0 |
-| [015_org_rel.sql](../../../scripts/sql/015_org_rel.sql) | DDL `org_rel` + VIEW + seed |
-| [26-1127_org_name.md](../../org/26-1127_org_name.md) | ER имён: форма × num × опц. строки; valid_from-only |
-| [26-1127_name_form_title_tree.md](../../org/26-1127_name_form_title_tree.md) | DAG самоназваний: княз./герц./марка/Freistaat |
-| [018_org_name.sql](../../../scripts/sql/018_org_name.sql) | DDL имён + VIEW + seed DE/AT/JP |
-| [019_name_form_titles_brandenburg.sql](../../../scripts/sql/019_name_form_titles_brandenburg.sql) | seed DAG титулов + имена brandenburg |
-| [26-1203_org_names.md](../../org/26-1203_org_names.md) | ER имён 0.5: valid_to + matrix |
-| [020_org_names_valid_to.sql](../../../scripts/sql/020_org_names_valid_to.sql) | `valid_to` + `*_effective` |
-| [021_org_name_matrix.sql](../../../scripts/sql/021_org_name_matrix.sql) | `org_name_matrix` + `org_name_matrix_all` |
-| [022_org_accept_num.sql](../../../scripts/sql/022_org_accept_num.sql) | приёмка: `accept_num_demo` |
-| [023_org_sweden_names.sql](../../../scripts/sql/023_org_sweden_names.sql) | Sweden: org+имена (без rel) |
-| [docs/examples/Sweden.md](../../examples/Sweden.md) | канон разбора Швеции |
+| [26-1124_org_lifecycle_iteration0.md](../../../../org/26-1124_org_lifecycle_iteration0.md) | канон итерации 0 (закрыта) |
+| [26-1124_org_lifecycle_er.md](../../../../org/26-1124_org_lifecycle_er.md) | ER + матрица + прецеденты |
+| [013_org_lifecycle.sql](../../../../../scripts/sql/org/013_org_lifecycle.sql) | DDL + triggers + seed AT/DE/JP |
+| [014_org_precedents_kievan_line.sql](../../../../../scripts/sql/org/014_org_precedents_kievan_line.sql) | seed kiev/vladimir/moscow + Reor |
+| [017_org_brandenburg_line.sql](../../../../../scripts/sql/org/017_org_brandenburg_line.sql) | seed saxon_east / brandenburg / prussia_duchy + rel + DivisAcqu→ussr |
+| [26-1125_google_org_chat.md](../../../../archive/chats/26-1125_google_org_chat.md) | обсуждение непрерывности JP/Русь |
+| [26-1126_google_org_chat.md](../../../../archive/chats/26-1126_google_org_chat.md) | аппаратный легитимизм: Бранденбург / Кенигсберг / Восточная марка |
+| [sovereign_transformation.md](../../../../org/sovereign_transformation.md) | перечень форм |
+| [sovereign_class_diagram.md](../../../../org/sovereign_class_diagram.md) | классы сегментов 1–3 |
+| [26-1106_sovereign_relation_discussion.md](../../../../archive/chats/26-1106_sovereign_relation_discussion.md) | черновик Membership/оккупация |
+| [26-1126_org_rel.md](../../../../org/26-1126_org_rel.md) | ER связей v0 |
+| [015_org_rel.sql](../../../../../scripts/sql/org/015_org_rel.sql) | DDL `org_rel` + VIEW + seed |
+| [26-1127_org_name.md](../../../../org/26-1127_org_name.md) | ER имён: форма × num × опц. строки; valid_from-only |
+| [26-1127_name_form_title_tree.md](../../../../org/26-1127_name_form_title_tree.md) | DAG самоназваний: княз./герц./марка/Freistaat |
+| [018_org_name.sql](../../../../../scripts/sql/org/018_org_name.sql) | DDL имён + VIEW + seed DE/AT/JP |
+| [019_name_form_titles_brandenburg.sql](../../../../../scripts/sql/org/019_name_form_titles_brandenburg.sql) | seed DAG титулов + имена brandenburg |
+| [26-1203_org_names.md](../../../../org/26-1203_org_names.md) | ER имён 0.5: valid_to + matrix |
+| [020_org_names_valid_to.sql](../../../../../scripts/sql/org/020_org_names_valid_to.sql) | `valid_to` + `*_effective` |
+| [021_org_name_matrix.sql](../../../../../scripts/sql/org/021_org_name_matrix.sql) | `org_name_matrix` + `org_name_matrix_all` |
+| [022_org_accept_num.sql](../../../../../scripts/sql/org/022_org_accept_num.sql) | приёмка: `accept_num_demo` |
+| [023_org_sweden_names.sql](../../../../../scripts/sql/org/023_org_sweden_names.sql) | Sweden: org+имена (без rel) |
+| [docs/examples/Sweden.md](../../../../examples/Sweden.md) | канон разбора Швеции |
 
 ---
 

@@ -1,0 +1,141 @@
+{
+  "project": {
+    "code": "femaps",
+    "name": "femaps",
+    "description": "Оцифровка карт Lage Ost/Lage West и справочник организаций (PostGIS maps_db / schema org)",
+    "docs_registry": {
+      "project_code": "femaps",
+      "database": "docs_registry",
+      "host": "10.7.0.1",
+      "port": 5432,
+      "clone_path": "/home/alex/projects/docs-registry",
+      "cli": "npm run cli --",
+      "notes": "Канон работ (tasks/journal). Не смешивать с maps_db. Пароли только в docs-registry/.env (не в git)."
+    },
+    "database": {
+      "primary": "maps_db",
+      "engine": "PostgreSQL / PostGIS",
+      "schema_org": "org",
+      "notes": "Геометрии карт и schema org. DDL: scripts/sql/. Канон: docs/org/."
+    },
+    "development": {
+      "environments": {
+        "description": "Машины для проверки окружения (.cursorrules). Пароли в git не хранить — только шаблоны DSN и setup-скрипты.",
+        "check_order": [
+          "nb-win",
+          "asus-kubuntu"
+        ],
+        "machines": {
+          "nb-win": {
+            "name": "Хост Docker БД (Windows / WSL)",
+            "role": "database_host",
+            "hostname_pattern": "^nb-win$",
+            "os_pattern": ".*Linux.*|.*WSL.*|.*Windows.*",
+            "wireguard": {
+              "interface": "nb-win-cloud-ru",
+              "host_ip": "10.7.0.3",
+              "notes": "nb-win должен быть включён; удалённые клиенты ходят на 10.7.0.3"
+            },
+            "maps_db": {
+              "type": "local_docker",
+              "host": "localhost",
+              "port": 5434,
+              "database": "maps_db",
+              "username": "maps_user",
+              "authentication": "env_or_local",
+              "password_source": "не в git; см. mcp.maps-db.local.json.example / локальный секрет",
+              "schema": "org",
+              "notes": "PostGIS на nb-win. С remote — тот же инстанс как 10.7.0.3:5434"
+            },
+            "dbhub": {
+              "type": "local",
+              "path": ".cursor/dbhub",
+              "entry_point": ".cursor/dbhub/node_modules/@bytebase/dbhub/dist/index.js",
+              "mcp_config_template": ".cursor/mcp.maps-db.local.json.example",
+              "setup_script": "scripts/setup-cursor-mcp.sh"
+            },
+            "optional_fisheye": {
+              "host": "localhost",
+              "port": 1433,
+              "database": "FishEye_prod_noM6",
+              "notes": "Контейнер femsq-mssql; для сверки rgTax*. Не основная БД femaps."
+            }
+          },
+          "asus-kubuntu": {
+            "name": "Удалённая станция разработки (ASUS / Ubuntu)",
+            "role": "development_remote",
+            "hostname_pattern": "^asus-kubuntu$|^localhost(\\.localdomain)?$",
+            "os_pattern": ".*Ubuntu.*|.*Linux.*",
+            "database_server": "nb-win",
+            "wireguard": {
+              "vpn_required": true,
+              "vpn_interface": "vps-vpn",
+              "client_ip": "10.7.0.2",
+              "notes": "Доступ к nb-win (10.7.0.3) и VPS docs-registry (10.7.0.1)"
+            },
+            "maps_db": {
+              "type": "remote_docker",
+              "host": "10.7.0.3",
+              "port": 5434,
+              "database": "maps_db",
+              "username": "maps_user",
+              "authentication": "env_or_mcp",
+              "password_source": "не в git; .cursor/mcp.json (gitignore) или пример mcp.maps-db.remote.json.example",
+              "schema": "org",
+              "connectivity": {
+                "method": "wireguard",
+                "port_check": "timeout 3 bash -c 'cat < /dev/null > /dev/tcp/10.7.0.3/5434'",
+                "verified_date": "2026-12-10"
+              },
+              "notes": "Основной DSN Cursor/DBHub на asus-kubuntu"
+            },
+            "docs_registry": {
+              "type": "remote_postgres",
+              "host": "10.7.0.1",
+              "port": 5432,
+              "database": "docs_registry",
+              "username": "docs",
+              "container_on_server": "fedoc-postgres-age",
+              "server": "VPS (WG 10.7.0.1)",
+              "password_source": "docs-registry/.env (не в git femaps)",
+              "connectivity": {
+                "method": "wireguard",
+                "port_check": "timeout 3 bash -c 'cat < /dev/null > /dev/tcp/10.7.0.1/5432'",
+                "verified_date": "2026-12-10"
+              },
+              "clone_path": "/home/alex/projects/docs-registry",
+              "notes": "Задачи/журнал. CLI из клона; не подменять MCP maps_db без явной смены профиля"
+            },
+            "dbhub": {
+              "type": "local",
+              "path": ".cursor/dbhub",
+              "entry_point": ".cursor/dbhub/node_modules/@bytebase/dbhub/dist/index.js",
+              "mcp_config_template": ".cursor/mcp.maps-db.remote.json.example",
+              "setup_script": "scripts/setup-cursor-mcp.sh",
+              "dsn_template": "postgresql://maps_user:<password>@10.7.0.3:5434/maps_db?sslmode=disable"
+            },
+            "optional_fisheye": {
+              "type": "remote_docker",
+              "host": "10.7.0.3",
+              "port": 1433,
+              "database": "FishEye_prod_noM6",
+              "username": "sa",
+              "container_on_server": "femsq-mssql",
+              "mcp_config_template": ".cursor/mcp.fisheye.remote.json.example",
+              "password_source": "FEMAPS_FISHEYE_PASSWORD или ~/.femsq/database.properties",
+              "notes": "Сверка ags.rgTax* с моделью org. Не канон данных femaps."
+            },
+            "notes": "После git pull: scripts/setup-dbhub.sh, scripts/setup-cursor-mcp.sh. Hostname предпочтительно asus-kubuntu (не localhost.localdomain)."
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "0.1.0",
+    "created": "2026-12-10",
+    "lastUpdated": "2026-12-10",
+    "plan": "docs/development/notes/chats/chat-plan/chat-plan-26-1210-docs-system.md",
+    "task": "0001"
+  }
+}

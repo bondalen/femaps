@@ -1,0 +1,52 @@
+---
+description: Синхронизация документации femaps (планы, docs-registry, канон org)
+globs: docs/**,.cursorrules
+alwaysApply: false
+---
+
+# Синхронизация документации
+
+Полные правила: `docs/project-documentation-rules.md`.  
+План развёртывания: `docs/development/notes/chats/chat-plan/chat-plan-26-1210-docs-system.md` (задача **0001**).
+
+## Роли
+
+- **docs-registry** (project `femaps`) — задачи и журнал; не дублировать шаги плана в БД текстом ER.
+- План чата (`docs/development/notes/chats/chat-plan/`) — WBS, ★, статусы, решения.
+- `docs/org/*` — канон модели; не править из сырого `examples/` / `archive/` без узла плана (+ ADR при споре).
+- `docs/project/decisions/*` — ADR.
+- `docs/project/project-docs.json` — машины/стек (без паролей), не история работ.
+- `docs/examples/*` / `docs/archive/chats/*` — прецеденты и сырьё.
+
+Локальные `project-development.json` / `project-journal.json` **не используем** (канон работ — registry).
+
+## Точки синхронизации
+
+1. Создан план → task в docs-registry; в шапке плана **Задача:** `NNNN`.
+2. Завершён блок → статус узла в плане; journal entry (CLI) или строка журнала плана; коммит — только по просьбе.
+3. Закрыт план → task `completed`; хвосты — новые задачи, не открытые узлы в закрытом плане.
+4. Смена модели `org` → канон `docs/org` и/или ADR; SQL + note apply.
+5. Смена окружения БД → `project-docs.json` + `remote-development.md`.
+
+## Словари
+
+- Статусы: `pending` · `in-progress` · `paused` · `blocked` · `completed` · `cancelled`.
+- Значки плана: ☐ 🔶 ⏸ ⛔ ✅.
+- Задачи: `0001`, `0002`, … в project `femaps`.
+
+## CLI registry
+
+Клон: `/home/alex/projects/docs-registry`  
+DSN: `10.7.0.1:5432/docs_registry` (WG).  
+Не подменять DSN активного MCP `maps_db` на registry без явной смены профиля.
+
+```bash
+npm run cli -- task list --project femaps
+npm run cli -- task update --project femaps --code NNNN --status completed
+```
+
+## Перед завершением правок docs
+
+- Роли соблюдены (канон ≠ сырьё ≠ registry).
+- Статусы узлов плана и task не противоречат друг другу.
+- В `project-docs.json` нет паролей.

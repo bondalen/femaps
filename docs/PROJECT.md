@@ -319,7 +319,7 @@ pip install \
 26-0523_maps/
 ├── docs/
 │   ├── PROJECT.md              ← этот файл
-│   └── 26-0523_maps_chat.txt   ← исходный чат-лог
+│   └── (чат-лог → docs/archive/chats/26-0523_maps_chat.txt)
 ├── maps/
 │   └── rastr/                  ← исходные растры, разложенные по масштабу
 │       ├── 000_080_000/

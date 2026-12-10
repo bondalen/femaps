@@ -1,3 +1,7 @@
+<!-- LEGACY: LEGACY pre-org naming; действующий ЖЦ — 26-1124_* + scripts/sql/org/013 -->
+
+> **Legacy.** LEGACY pre-org naming; действующий ЖЦ — 26-1124_* + scripts/sql/org/013
+
 # Трансформации суверена: закрытый перечень по аналогии с реорганизацией ЮЛ
 
 **Источник аналогии (не норма проекта):** ст. 57–58 ГК РФ; ст. 50 НК РФ; пояснения ФНС о формах реорганизации и сочетаниях форм  
@@ -122,7 +126,7 @@
 
 ### 2.5. Что наращивать дальше
 
-Реляционный каркас итерации 0 (`org` + справочники + `Reor*`) — **влит** ([`013_org_lifecycle.sql`](../../scripts/sql/013_org_lifecycle.sql); план [26-1124_01_org_lifecycle](../chat/plan/26-1124_01_org_lifecycle.md)): Absorb AT→DE; Convert-id `japan` (`frm` 660-02-11 BC, учётный якорь).  
+Реляционный каркас итерации 0 (`org` + справочники + `Reor*`) — **влит** ([`013_org_lifecycle.sql`](../../scripts/sql/org/013_org_lifecycle.sql); план [26-1124_01_org_lifecycle](../development/notes/chats/chat-plan/chat-plan-26-1124-org-lifecycle.md)): Absorb AT→DE; Convert-id `japan` (`frm` 660-02-11 BC, учётный якорь).  
 Далее: sync class-диаграммы; прочие прецеденты; `source` Австрии 111; ликвидация `germany` / рождение ОЗ; merge ФРГ; имена; длящийся `SovereignLink` / Membership (не путать с `Reor*`).
 
 ---

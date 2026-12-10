@@ -1,0 +1,110 @@
+# Правила Cursor IDE для проекта femaps
+
+## Контекст проекта
+
+Оцифровка оперативных карт OKH (Lage Ost / Lage West) и справочник организаций в PostgreSQL/PostGIS (`maps_db`, schema `org`).
+
+Ответы пользователю — **на русском**, если не попросил иное. Пользователя зовут Александр.
+
+## Ссылки на документацию
+
+- **Правила ведения документации:** `docs/project-documentation-rules.md`
+- **План системы docs:** `docs/development/notes/chats/chat-plan/chat-plan-26-1210-docs-system.md` (задача registry `0001`)
+- **Канон модели org:** `docs/org/`
+- **Цель карт:** `docs/PROJECT.md`
+
+## Три слоя (не смешивать)
+
+1. **Реестр работ** — docs-registry @ `10.7.0.1:5432`, project `femaps` (задачи, журнал). CLI: `/home/alex/projects/docs-registry` → `npm run cli -- …`
+2. **Нарратив git** — markdown: канон `docs/org`, планы, ADR, examples, archive
+3. **Доменные данные** — `maps_db` @ `10.7.0.3:5434` (remote) / `localhost:5434` (nb-win), schema `org`
+
+Сырые чаты (`docs/examples/`, `docs/archive/`) **не** меняют канон `docs/org` без узла плана и (при спорном решении) ADR.
+
+## Требования к инструментам
+
+- Файлы/код — стандартные инструменты чтения и правки
+- **Git** — через терминал; коммит/пуш только по явной просьбе пользователя
+- **DBHub** — предпочтительно для SQL к `maps_db` (локальный `.cursor/dbhub`)
+- **docs-registry** — CLI соседнего клона; не подменять DSN maps_db на registry в активном MCP без явной смены профиля
+- **Секреты:** не коммитить; `.cursor/mcp.json` в `.gitignore`
+- Деструктивные/сетевые операции — по необходимости, с понятной целью
+
+## Правила работы с датами
+
+- Текущие даты — **системная дата машины**
+- `lastUpdated` / журнал плана — актуальная дата сессии
+- Календарь дат в `org` — вариант A (григорианские `DATE`), см. канон ЖЦ
+
+## Проверка окружения (старт чата)
+
+**ОБЯЗАТЕЛЬНО** в начале сессии (если пользователь не попросил пропустить):
+
+### 1. Машина
+
+1. `hostname`, кратко OS (`uname -a` / `/etc/os-release`)
+2. Сопоставить с `docs/project/project-docs.json` → `development.environments.machines`:
+   - `asus-kubuntu` / remote-dev → БД через WireGuard (runbook: `docs/development/remote-development.md`)
+   - `nb-win` → часто `localhost`
+3. Если машины нет в реестре — сообщить и работать по фактическому hostname; предложить дописать в `project-docs.json`
+
+### 2. WireGuard (remote-dev)
+
+На asus-kubuntu / fedora ожидается интерфейс вроде `vps-vpn` (клиент `10.7.0.2`):
+
+- Домен: TCP `10.7.0.3:5434` (`maps_db`)
+- Реестр задач: TCP `10.7.0.1:5432` (`docs_registry`) — при работах по задачам/планам
+- FEMSQ/FishEye (если нужен сверкой rgTax): `10.7.0.3:1433` — **другой** контур, не путать с maps_db
+
+Если WG Down — сообщить; maps_db через MCP может ещё отвечать иным путём — не считать это заменой registry.
+
+### 3. DBHub (maps_db)
+
+1. Есть ли `.cursor/dbhub` + `@bytebase/dbhub` (`./scripts/setup-dbhub.sh` при отсутствии)
+2. Рабочий DSN в `.cursor/mcp.json` (не в git):
+   - remote: `postgresql://maps_user:***@10.7.0.3:5434/maps_db`
+   - local nb-win: `localhost:5434`
+3. Шаблоны: `mcp.maps-db.remote.json.example`, `mcp.maps-db.local.json.example`
+4. Переключение профиля: `./scripts/setup-cursor-mcp.sh` [maps|fisheye]
+
+### 4. Docs-registry (при работе над задачами/планами)
+
+1. Клон `/home/alex/projects/docs-registry` и `.env` → `10.7.0.1:5432/docs_registry`
+2. Smoke: `npm run cli -- project get --code femaps`
+3. Не класть DSN registry в `~/.cursor/mcp.json` глобально (конфликт с другими проектами)
+
+### 5. Сообщение пользователю
+
+Кратко:
+
+- машина / WG
+- maps_db (OK / fail)
+- docs-registry (OK / skip / fail)
+- DSN MCP (maps vs иное), без паролей
+
+## Синхронизация документации
+
+Полные роли: `docs/project-documentation-rules.md`.
+
+| Событие | Действие |
+|---------|----------|
+| Создан план чата | Task в docs-registry; в шапке плана — **Задача:** `NNNN` |
+| Закрыт блок плана | Статус узла в дереве; journal/запись; коммит — только если попросили |
+| Смена модели org | Канон `docs/org` и/или ADR; SQL + note apply |
+| Закрыт план | Task → `completed`; хвосты — новые задачи |
+
+Статусы: `pending` · `in-progress` · `paused` · `blocked` · `completed` · `cancelled`.  
+В планах: ☐ 🔶 ⏸ ⛔ ✅.
+
+## SQL schema org
+
+- Скрипты apply: `scripts/sql/org/` (schema org), `scripts/sql/maps/` (railways)
+- Канон и статусы applied: `docs/org/`
+- Индекс SQL-пакетов: `docs/development/notes/sql/`
+- Идемпотентность и календарь A — по канону ЖЦ / имён
+
+## Коммуникация
+
+- Прямо и по делу; без лишних преамбул
+- Не коммитить и не пушить без явной просьбы
+- Не выдумывать статусы БД — проверять через DBHub/CLI

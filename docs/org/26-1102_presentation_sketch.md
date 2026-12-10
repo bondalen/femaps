@@ -1,8 +1,8 @@
 # Эскиз UI: деревья представления `de` / `en` / `ru` (v0 после уточнений 2026-11-02)
 
-**Чат / план:** [26-1029_01_states_orgs.md](../chat/plan/26-1029_01_states_orgs.md) (узел **1.1.1**, фаза A)  
+**Чат / план:** [26-1029_01_states_orgs.md](../development/notes/chats/chat-plan/chat-plan-26-1029-states-orgs.md) (узел **1.1.1**, фаза A)  
 **Алгоритм:** [README.md](README.md) §4 (явное ребро / туннель / ближайший показанный предок)  
-**Предшественник:** [26-1101_presentation_sketch.md](26-1101_presentation_sketch.md)  
+**Предшественник:** [26-1101_presentation_sketch.md](../archive/chats/26-1101_presentation_sketch.md)  
 
 Обозначения: ветка = `name_form`; `#n` = лист периода (`sovereign_name_form` + полное официальное имя).
 
