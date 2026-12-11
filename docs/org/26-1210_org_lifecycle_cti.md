@@ -1,10 +1,12 @@
 # ER: жизненный цикл `org` — CTI real/temp + typed create/end
 
 **Статус:** **canon** · DDL applied на `maps_db` 2026-12-10 (`024`–`027`) · VERIFY seed OK  
+**Последнее обновление:** 2026-12-11 (§1.1 инварианты Sax_Peus)  
 **Решение:** [ADR 002](../project/decisions/002-org-cti-real-temp.md)  
 **План:** [chat-plan-26-1210-org-structure.md](../development/notes/chats/chat-plan/chat-plan-26-1210-org-structure.md) · задача `0006` · ★1.4  
 **Диаграмма:** [org-lifecycle-cti.mmd](org-lifecycle-cti.mmd)  
 **Миграция:** [note-26-1210-org-cti-migration.md](../development/notes/chats/chat-plan/notes/note-26-1210-org-cti-migration.md)  
+**Упаковка:** [note-26-1211-sax-peus-cti-invariants.md](../development/notes/chats/chat-plan/notes/note-26-1211-sax-peus-cti-invariants.md)  
 **Глоссарий:** [glossary.md](glossary.md) §G  
 
 **Предшественник (legacy as-built):** [26-1124_org_lifecycle_er.md](26-1124_org_lifecycle_er.md) — лицо + `org_reor_*` (таблицы ещё в БД до P6 DROP).  
@@ -24,6 +26,17 @@
 | `org_reor_*` | **Legacy read-only** до P6; не писать новые факты |
 
 Упаковка иерархии temp-пакетов (сделки) — через **`org_rel`**, не через `absorbing → org_temp` в create (ADR 002 · migration note §7).
+
+### 1.1. Инварианты упаковки (Sax_Peus / Sweden)
+
+Детали и матрица границ: [note-26-1211-sax-peus-cti-invariants.md](../development/notes/chats/chat-plan/notes/note-26-1211-sax-peus-cti-invariants.md). Сырьё: [Sax_Peus_26-1211.md](../archive/chats/Sax_Peus_26-1211.md).
+
+1. **Create/end:** spinning / divided / absorbing / … → только `org_real`.  
+2. **Матрёшка temp:** только `org_rel` (не FK create на temp).  
+3. **Один донор — одна ветка** create-temp в сделке; целые аппараты без своего temp — только rel под корнем.  
+4. **Корень сделки:** absorbing = макро-реципиент (государство); срезы — leaf-temp с absorbing = провинция/уезд **или** раздача целых real через rel.  
+5. **Изоляция дат:** распаковка сделки ≠ поздние адм. реформы (отдельные create/end).  
+6. **Separ vs divis:** центр донора жив → `separ_*`; мать умирает → `divis_*` + `org_end_divis`.
 
 ---
 
@@ -103,5 +116,6 @@
 |------|------|
 | DROP `org_reor_*` | migration P6 |
 | DROP колонок `frm/trm` с `org`; потребители → `org_life` | P7 |
-| `rel_type` «в пакете» | блок 3 плана `0006` |
+| `rel_type` transit_pack / transit_part | блок 3 плана `0006` (seed Sax_Peus) |
+| Триггер I3 (уникальность донора) | по боли при seed |
 | Должности / унии | блок 2 |

@@ -20,7 +20,8 @@
 | Перенести семантику Reor* | В typed create/end + CTI |
 | Откатываемость | Фазы аддитивные; DROP Reor* / колонок — только после VERIFY |
 
-**Не в этом переносе:** смена упрощений seed (kiev→moscow), Швеция-унии, матрёшка Саксонии, смена `rel_type`.
+**Не в этом переносе:** смена упрощений seed (kiev→moscow), Швеция-унии, матрёшка Саксонии, смена `rel_type`.  
+Инварианты упаковки (сверка Sax_Peus, без DDL): [note-26-1211-sax-peus-cti-invariants.md](note-26-1211-sax-peus-cti-invariants.md).
 
 ---
 

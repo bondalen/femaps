@@ -5,6 +5,7 @@
 | Файл | Содержание |
 |------|------------|
 | [Sweden_26-1210.md](Sweden_26-1210.md) | Сырой разбор Швеции + дискуссия схемы; [ER jpeg](Sweden_26-1210_er.jpeg) |
+| [Sax_Peus_26-1211.md](Sax_Peus_26-1211.md) | Саксония→Пруссия 1815, матрёшка temp; инварианты → [note](../../development/notes/chats/chat-plan/notes/note-26-1211-sax-peus-cti-invariants.md) |
 | [26-0523_maps_chat.txt](26-0523_maps_chat.txt) | Сырой чат по картам / установке |
 | [26-1029_onto_and_db.md](26-1029_onto_and_db.md) | Предыстория ВС / KStN / состав vs управление |
 | [26-1125_google_org_chat.md](26-1125_google_org_chat.md) | JP / Киев–Владимир–Москва |

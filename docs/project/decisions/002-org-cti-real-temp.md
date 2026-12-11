@@ -1,7 +1,7 @@
 # Решение 002: CTI `org_real` / `org_temp` + typed create/end (вариант A)
 
 **Дата:** 2026-12-10  
-**Последнее обновление:** 2026-12-10  
+**Последнее обновление:** 2026-12-11  
 **Статус:** ✅ Принято  
 **Участники:** Александр  
 **Задача:** `0006` (project `femaps`)  
@@ -45,10 +45,11 @@ As-built итерации 0: одно лицо `org.org` + коды `frm`/`trm` 
 
 1. `kind` ∈ {real, temp}; текущий seed (кроме явных mid) → `real`.  
 2. Роли spinning / divided / absorbing / merged / source → FK на **`org_real`**.  
-3. Temp-матрёшка: create описывает пару real→real; вложение пакетов и распаковка — **`org_rel`** (note §7).  
-4. Интервал жизни лица для потребителей — **VIEW** из create/end (колонки `frm_*`/`trm_*` на `org` не канон после миграции).  
+3. Temp-матрёшка: create описывает пару real→real; вложение пакетов и распаковка — **`org_rel`**.  
+4. Интервал жизни лица для потребителей — **VIEW** из create/end (колонки `frm_*`/`trm_*` на `org` на переходе).  
 5. Convert = тот же `org_id`; на гос. прецедентах коды 2.1* часто не ставим (как `japan`).  
-6. DDL/миграция — ★ **1.3** ✅ (`024`–`027`); канон `docs/org` — ★ **1.4** ✅ ([26-1210_org_lifecycle_cti.md](../../org/26-1210_org_lifecycle_cti.md)).
+6. DDL/миграция — ★ **1.3** ✅ (`024`–`027`); канон — ★ **1.4** ✅ ([26-1210_org_lifecycle_cti.md](../../org/26-1210_org_lifecycle_cti.md)).  
+7. Инварианты упаковки сделок (Sax_Peus): уникальность донора в ветке; целые real без лишнего temp; изоляция транзакций — [note-26-1211](../../development/notes/chats/chat-plan/notes/note-26-1211-sax-peus-cti-invariants.md) · канон §1.1.
 
 ## Последствия
 
@@ -63,11 +64,13 @@ As-built итерации 0: одно лицо `org.org` + коды `frm`/`trm` 
 
 - ⚠️ DROP `org_reor_*` (P6) и колонок frm/trm (P7) — позже.  
 - ⚠️ `rel_type` для транзита («в пакете») — блок 3.  
-- ⚠️ Матрица границ 0.1 — добить в плане `0006`.
+- ⚠️ Матрица границ 0.1 — черновик в note-26-1211 §3; довести до полной таблицы.  
+- ⚠️ `rel_type` transit_* — при seed Sax_Peus (блок 3).
 
 ## Связанные артефакты
 
 - [26-1210_org_lifecycle_cti.md](../../org/26-1210_org_lifecycle_cti.md) · [org-lifecycle-cti.mmd](../../org/org-lifecycle-cti.mmd)  
+- [note-26-1211-sax-peus-cti-invariants](../../development/notes/chats/chat-plan/notes/note-26-1211-sax-peus-cti-invariants.md) · [Sax_Peus_26-1211](../../archive/chats/Sax_Peus_26-1211.md)  
 - Migration note · plan `0006`  
 - Глоссарий: [`docs/org/glossary.md`](../../org/glossary.md) · [`docs/project/glossary.md`](../glossary.md)  
 - Legacy as-built: [`26-1124_org_lifecycle_er.md`](../../org/26-1124_org_lifecycle_er.md)
