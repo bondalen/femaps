@@ -10,7 +10,7 @@
 **Глоссарий:** [glossary.md](glossary.md) §G  
 
 **Предшественник (legacy as-built):** [26-1124_org_lifecycle_er.md](26-1124_org_lifecycle_er.md) — лицо + `org_reor_*` (таблицы ещё в БД до P6 DROP).  
-**Вне объёма:** `org_rel` / должности / имена — [26-1126](26-1126_org_rel.md), план блоков 2–3, [26-1203](26-1203_org_names.md).
+**Вне объёма этого файла:** структура / должности — [26-1215](26-1215_org_structure.md); legacy `org_rel` — [26-1126](26-1126_org_rel.md); имена — [26-1203](26-1203_org_names.md).
 
 ---
 
@@ -25,7 +25,7 @@
 | `org_frm_method` / `org_trm_method` | Справочники кодов ФНС (как в итерации 0) |
 | `org_reor_*` | **Legacy read-only** до P6; не писать новые факты |
 
-Упаковка иерархии temp-пакетов (сделки) — через **`org_rel`**, не через `absorbing → org_temp` в create (ADR 002 · migration note §7).
+Упаковка иерархии temp-пакетов (сделки) — через **composition / `org_rel`** (канон состава: [1215](26-1215_org_structure.md); legacy `org_rel` ещё в БД), не через `absorbing → org_temp` в create (ADR 002 · migration note §7).
 
 ### 1.1. Инварианты упаковки (Sax_Peus / Sweden)
 

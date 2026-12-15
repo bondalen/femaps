@@ -26,9 +26,16 @@
 | 025 | `025_org_cti_backfill.sql` | backfill из frm/trm + Reor* | |
 | 026 | `026_org_cti_integrity.sql` | sync create/end → org.frm/trm | |
 | 027 | `027_org_life_view.sql` | VIEW `org_life` | |
+| 028 | `028_org_position_tables.sql` | position / head / additional / names + VIEW | [ADR 003](../../../project/decisions/003-org-structure-party-position.md) · P-2.1b |
+| 029 | `029_org_sweden_norway_position_seed.sql` | SE/NO head + 1973 + personal_union | [Sweden](../../../examples/Sweden.md) · ★2.4 |
+| 030 | `030_org_structure_party_rel.sql` | party / condo / composition / mgmt + C010 | ADR 003 · ★2.3 |
+| 031 | `031_org_structure_party_rel_backfill.sql` | backfill party/endpoints; org_rel→composition | ★2.3 |
+| 032 | `032_org_rel_type_taxonomy.sql` | composition/management type trees + labels; part_of→unit | ★3.1 · P-3.1 |
+| 033 | `033_org_rel_layer_unique.sql` | layer de_jure/de_facto; UNIQUE периодов; EXCLUDE overlap | ★3.2 |
 
 Порядок: возрастание номеров; не применять `018+` без `013`/`015` по зависимостям плана.  
-`024`–`027` требуют `013`+seed; **не** DROP `org_reor_*` в этих пакетах (P6 позже).
+`024`–`027` требуют `013`+seed; **не** DROP `org_reor_*` в этих пакетах (P6 позже).  
+`028`–`031` — структура; `032`–`033` — taxonomy / layer (после 030).
 
 ## maps (railways / пилот)
 

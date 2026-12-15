@@ -16,11 +16,12 @@
 
 | Артефакт | Назначение |
 |----------|------------|
-| [glossary.md](glossary.md) | Термины (имена + §G ЖЦ/CTI) |
+| [glossary.md](glossary.md) | Термины (имена + §G ЖЦ + §H структура) |
 | [ADR 002 CTI A](../project/decisions/002-org-cti-real-temp.md) | Решение: real/temp + create/end |
+| [ADR 003 structure](../project/decisions/003-org-structure-party-position.md) | Каркас party/condo/position · applied `028`–`031` |
 | [26-1210_org_lifecycle_cti.md](26-1210_org_lifecycle_cti.md) | **Канон ЖЦ** CTI · [org-lifecycle-cti.mmd](org-lifecycle-cti.mmd) |
+| [26-1215_org_structure.md](26-1215_org_structure.md) | **Канон структуры** · [org-structure.mmd](org-structure.mmd) |
 | [26-1102_presentation_sketch.md](26-1102_presentation_sketch.md) | Эскиз UI de/en/ru v0: имена, туннели |
-| [26-1126_org_rel.md](26-1126_org_rel.md) | ER `org_rel` / `part_of` v0 |
 | [26-1127_org_name.md](26-1127_org_name.md) | ER имён (база 1.8) |
 | [26-1127_name_form_title_tree.md](26-1127_name_form_title_tree.md) | DAG самоназваний |
 | [26-1203_org_names.md](26-1203_org_names.md) | ER имён 0.5: канон чтения = `org_name_matrix` |
@@ -29,6 +30,7 @@
 
 | Артефакт | Примечание |
 |----------|------------|
+| [26-1126_org_rel.md](26-1126_org_rel.md) | As-built `org_rel` v0; **канон состава** → [1215](26-1215_org_structure.md) `org_rel_composition` |
 | [26-1124_org_lifecycle_iteration0.md](26-1124_org_lifecycle_iteration0.md) | Решения итерации 0 (закрыта); сменена CTI A |
 | [26-1124_org_lifecycle_er.md](26-1124_org_lifecycle_er.md) | As-built лицо + `org_reor_*` (таблицы до P6) |
 | [sovereign_transformation.md](sovereign_transformation.md) | Перечень трансформаций; ЖЦ — 1210 / 1124 |
@@ -51,6 +53,9 @@
 | `013`–`017` | ЖЦ as-built + Reor* + rel + линии seed |
 | `018`–`023` | имена, matrix, accept, sweden |
 | `024`–`027` | **CTI** tables, backfill, sync, `org_life` |
+| `028`–`031` | **Структура:** position/head/уния; party/condo; composition/mgmt |
+| `032` | **Таксономия** composition/management type (+ labels) |
+| `033` | **Слои** de_jure/de_facto + периоды (EXCLUDE) |
 
 ### Планы / примеры / сырьё
 
@@ -71,7 +76,7 @@
 1. Учитывать **организации** (`org`) с ЖЦ и правопреемством (CTI).  
 2. Отделить **лицо** от **формулы имени** (`empire`, `reich`, …).  
 3. Строить **разные деревья представления** имён (de / en / …) из одного графа.  
-4. Позже — состав (`org_rel`), должности, структуры ВС (отдельные контуры).
+4. Состав / должности / управление — [26-1215](26-1215_org_structure.md); ВС — отдельный контур.
 
 ---
 
@@ -85,21 +90,25 @@
 | P4 | Иерархия для UI **относительно языка** и **вычисляется**. |
 | P5 | Один `org` — много периодов формулы. |
 | P6 | Структурные номера (`1.1.#2`) только на уровне представления. |
-| P7 | ЖЦ: create/end ≠ `org_rel` ≠ уния (ADR 002). |
+| P7 | ЖЦ: create/end ≠ composition ≠ уния ≠ management (ADR 002/003). |
 
 ---
 
 ## 3. Логическая модель (сжато)
 
 ```text
-org (+ kind) → org_real | org_temp → org_create_* / org_end_*
-org_life (VIEW)
-org_rel (part_of, …)
+org (+ kind) → org_party → org_real | org_temp
+            → org_condominium
+org_create_* / org_end_* · org_life (VIEW)
+org_position / head / additional / position_name*
+org_rel_composition · org_rel_management (+ org_mgmt_endpoint)
 name_form* / org_name* / org_name_matrix
+org_rel (legacy parallel)
 ```
 
 Имена UI: [26-1102_presentation_sketch.md](26-1102_presentation_sketch.md).  
-ЖЦ: [26-1210_org_lifecycle_cti.md](26-1210_org_lifecycle_cti.md).
+ЖЦ: [26-1210_org_lifecycle_cti.md](26-1210_org_lifecycle_cti.md).  
+Структура: [26-1215_org_structure.md](26-1215_org_structure.md).
 
 ---
 
@@ -109,6 +118,7 @@ name_form* / org_name* / org_name_matrix
 |------|--------|
 | Итерация 0: лицо + `Reor*` | ✅ `013` · **legacy** ER [1124](26-1124_org_lifecycle_er.md) |
 | CTI create/end + `org_life` | ✅ `024`–`027` · **canon** [1210](26-1210_org_lifecycle_cti.md) |
-| `org_rel` / `part_of` v0 | ✅ `015` · [26-1126](26-1126_org_rel.md) |
+| Структура party/position/rel | ✅ `028`–`033` · **canon** [1215](26-1215_org_structure.md) |
+| `org_rel` / `part_of` v0 | ✅ `015` · **legacy** parallel [1126](26-1126_org_rel.md) |
 | Имена + matrix | ✅ `018`–`022` · [26-1203](26-1203_org_names.md) |
-| Seed Sweden (org+имена) | ✅ `023` + [Sweden.md](../examples/Sweden.md) |
+| Seed Sweden (org+имена+уния) | ✅ `023` + `029` + [Sweden.md](../examples/Sweden.md) |

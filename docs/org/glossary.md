@@ -112,7 +112,7 @@
 | **Вид создания** | `create_type` | Дискриминатор рождения → typed `org_create_*` (simple, separ, divis, merge, …). |
 | **Вид ликвидации** | `end_type` | Дискриминатор прекращения → typed `org_end_*` (0..1; simple, acqui, divis, merge, …). |
 | **Роли Reor** | spinning, divided, absorbing, merged, source | Участники события ЖЦ; в target FK → **`org_real`**. |
-| **Упаковка пакета** | (через `org_rel`) | Иерархия temp⊂temp и real⊂temp на время сделки; **не** `absorbing → org_temp` в create. Инварианты: [note-26-1211](../development/notes/chats/chat-plan/notes/note-26-1211-sax-peus-cti-invariants.md). |
+| **Упаковка пакета** | composition / `org_rel` | Иерархия temp⊂temp и real⊂temp на время сделки; **не** `absorbing → org_temp` в create. Канон рёбер: [26-1215](26-1215_org_structure.md); инварианты: [note-26-1211](../development/notes/chats/chat-plan/notes/note-26-1211-sax-peus-cti-invariants.md). |
 | **Изоляция транзакции** | — | Распаковка сделки ≠ поздняя адм. реформа; отдельные create/end. |
 | **Сводка жизни** | frm/trm на VIEW | Интервал/коды для потребителей; источник правды — create/end (не долговременные колонки на `org`). |
 | **As-built Reor*** | `org_reor_*` | Legacy-рёбра на суперкласс; после миграции — не канон. |
@@ -129,3 +129,34 @@
 | Личная уния ↔ `part_of` | Совмещение должностей (блок 2), не состав аппаратов. |
 | Оккупация / контроль ↔ Absorb | Отдельный контур (позже); низы могут переподключаться без ликвидации метрополии. |
 | Суверен (старый термин) ↔ `org` | В каноне учёта — **`org`**; «суверен» в §§A–F — наследие эскизов имён. |
+
+---
+
+## H. Оргструктура (party / position / composition / management)
+
+Канон: **ADR 003** · [26-1215_org_structure.md](26-1215_org_structure.md). Applied `028`–`031`.
+
+| Термин | EN / код | Смысл |
+|--------|----------|--------|
+| **Party** | `org_party` | Суперкласс real∪temp; единственный допустимый *part* состава. |
+| **Кондоминиум** | `org_condominium` | ⊂ org, не party; без штата; хозяева через `org_condominium_org`. |
+| **Должность** | `org_position` | Штатная единица под `org_real` (`ord`, `valid_*`). |
+| **Глава / ЕИО** | `org_position_head` | Sole head; UNIQUE на `org_real`; титул — в именах должности. |
+| **Доп. должность / уния** | `org_position_additional` | Связь должностей; v1: `personal_union`. |
+| **Состав** | `org_rel_composition` | Дерево принадлежности аппаратов; type → `org_composition_type`; `layer` de_jure/de_facto. |
+| **Слой факта** | `layer` | `de_jure` \| `de_facto` на composition/management; периоды не пересекаются в одном слое. |
+| **Тип состава** | `org_composition_type` | TREE: internal/`unit`, external/`fief`, transit/*; labels по языку; без туннелей. |
+| **Управление** | `org_rel_management` | DAG «from управляет to»; endpoints real\|position. |
+| **Тип управления** | `org_management_type` | TREE v0: `command`, `staff_func`. |
+| **Endpoint** | `org_mgmt_endpoint` | Суррогатный id + (`endpoint_kind`,`ref_id`); не temp/condo. |
+| **Legacy rel** | `org_rel` | Старый `part_of` v0; parallel до DROP; новые факты → composition (`unit`). |
+
+### H.1. Не смешивать (структура)
+
+| Не смешивать | Почему |
+|--------------|--------|
+| composition ↔ management | Дерево ≠ DAG поперёк штатов. |
+| уния ↔ composition / `part_of` | Общий монарх ≠ вхождение аппарата. |
+| head ↔ обязательное management-ребро | Факт head достаточнен для ЕИО (v1). |
+| титул ↔ вторая head | Смена вывески = `org_position_name*`. |
+| condo ↔ part состава | Condo — whole или membership, не part. |

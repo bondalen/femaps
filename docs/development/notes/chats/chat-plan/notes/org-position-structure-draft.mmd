@@ -1,0 +1,113 @@
+%% Working copy; CANON: docs/org/org-structure.mmd · 26-1215_org_structure.md
+%% План 0006 · note-26-1214 · 2026-12-15 · applied 028-031
+%% Ключи атрибутов только PK FK UK
+
+erDiagram
+  org {
+    bigint id PK
+    text code UK
+  }
+
+  org_party {
+    bigint org_id PK
+  }
+
+  org_real {
+    bigint org_id PK
+  }
+
+  org_temp {
+    bigint org_id PK
+  }
+
+  org_condominium {
+    bigint org_id PK
+  }
+
+  org_condominium_org {
+    bigint id PK
+    bigint condominium_id FK
+    bigint member_id FK
+    date valid_from
+    date valid_to
+  }
+
+  org_mgmt_endpoint {
+    bigint id PK
+    text endpoint_kind
+    bigint ref_id UK
+  }
+
+  org_position {
+    bigint id PK
+    bigint org_real_id FK
+    int ord
+    date valid_from
+    date valid_to
+  }
+
+  org_position_head {
+    bigint position_id PK
+    bigint org_real_id UK
+  }
+
+  org_position_additional {
+    bigint id PK
+    bigint primary_position_id FK
+    bigint additional_position_id FK
+    text additional_type
+    date valid_from
+    date valid_to
+  }
+
+  org_rel_composition {
+    bigint id PK
+    bigint part_id FK
+    bigint whole_id FK
+    text composition_type
+    date valid_from
+    date valid_to
+  }
+
+  org_rel_management {
+    bigint id PK
+    bigint from_id FK
+    bigint to_id FK
+    text management_type
+    date valid_from
+    date valid_to
+  }
+
+  org_position_name_form {
+    bigint id PK
+    bigint position_id FK
+    bigint name_form_id FK
+    date valid_from
+  }
+
+  org_position_name {
+    bigint id PK
+    bigint form_id FK
+    text language_code
+    text kind_code
+    date valid_from
+    date valid_to
+    text name
+  }
+
+  org ||--o| org_party : party_CTI
+  org ||--o| org_condominium : condo_CTI
+  org_party ||--o| org_real : real
+  org_party ||--o| org_temp : temp
+  org_condominium ||--o{ org_condominium_org : members
+  org_party ||--o{ org_condominium_org : as_member
+  org_party ||--o{ org_rel_composition : as_part
+  org ||--o{ org_rel_composition : as_whole
+  org_mgmt_endpoint ||--o| org_real : as_real
+  org_mgmt_endpoint ||--o| org_position : as_position
+  org_real ||--o{ org_position : staff_FK
+  org_position ||--o| org_position_head : head_1to1
+  org_position ||--o{ org_position_additional : primary_end
+  org_mgmt_endpoint ||--o{ org_rel_management : from_or_to
+  org_position ||--o{ org_position_name_form : forms
+  org_position_name_form ||--o{ org_position_name : langs
