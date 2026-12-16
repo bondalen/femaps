@@ -1,13 +1,13 @@
 # Note: контекст «оргструктура = org + position» (накопление)
 
 **Дата создания:** 2026-12-14  
-**Последнее обновление:** 2026-12-15 (★3.1 предложения P-3.1)  
-**Задача:** `0006` · канон структуры ✅ · ★ **3.1** taxonomy  
+**Последнее обновление:** 2026-12-16 (блок 3 ✅ · `034`)  
+**Задача:** `0006` · блок 3 org_rel/taxonomy ✅  
 **План:** [chat-plan-26-1210-org-structure.md](../chat-plan-26-1210-org-structure.md)  
 **ADR:** [003](../../../../../project/decisions/003-org-structure-party-position.md) ✅  
 **Канон:** [26-1215_org_structure.md](../../../../../org/26-1215_org_structure.md) · [org-structure.mmd](../../../../../org/org-structure.mmd) · glossary §H  
 **ER note (накопление):** [note-…-er.md](note-26-1214-org-position-structure-er.md) · [draft.mmd](org-position-structure-draft.mmd)  
-**Статус:** 🔶 living note — C### история; ★3.1 см. **P-3.1**
+**Статус:** 🔶 living note — C### история; блок 3 закрыт; ★ → 0.1 / 5.1
 
 ---
 
@@ -348,6 +348,7 @@ org_position → org_real; head 1∶1; additional (C006); names B (H06)
 | 2026-12-15 | ★2.3 ✅ | party/condo/composition/mgmt; endpoint суррогат; C010 P1t; `030`/`031`; org_rel legacy |
 | 2026-12-15 | канон | `docs/org/26-1215_org_structure` + mmd; glossary §H; 1126→legacy parallel |
 | 2026-12-15 | P-3.1 | 2 дерева типов; без туннелей имён; internal/`unit` (ВС=обычный); external/fief; transit; mgmt command/staff_func |
+| 2026-12-16 | блок 3 | ★3.3 lazy ✅; ★3.4 `034` brandenburg⊂germany; ★3.5 отказ SE-composition |
 
 ---
 

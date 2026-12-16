@@ -32,10 +32,11 @@
 | 031 | `031_org_structure_party_rel_backfill.sql` | backfill party/endpoints; org_rel→composition | ★2.3 |
 | 032 | `032_org_rel_type_taxonomy.sql` | composition/management type trees + labels; part_of→unit | ★3.1 · P-3.1 |
 | 033 | `033_org_rel_layer_unique.sql` | layer de_jure/de_facto; UNIQUE периодов; EXCLUDE overlap | ★3.2 |
+| 034 | `034_org_brandenburg_germany_composition.sql` | brandenburg⊂germany unit | ★3.4 |
 
 Порядок: возрастание номеров; не применять `018+` без `013`/`015` по зависимостям плана.  
 `024`–`027` требуют `013`+seed; **не** DROP `org_reor_*` в этих пакетах (P6 позже).  
-`028`–`031` — структура; `032`–`033` — taxonomy / layer (после 030).
+`028`–`034` — структура / taxonomy / seed composition.
 
 ## maps (railways / пилот)
 

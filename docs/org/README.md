@@ -56,12 +56,14 @@
 | `028`–`031` | **Структура:** position/head/уния; party/condo; composition/mgmt |
 | `032` | **Таксономия** composition/management type (+ labels) |
 | `033` | **Слои** de_jure/de_facto + периоды (EXCLUDE) |
+| `034` | Seed brandenburg⊂germany |
 
 ### Планы / примеры / сырьё
 
 | Путь | Роль |
 |------|------|
 | [chat-plan-26-1210-org-structure](../development/notes/chats/chat-plan/chat-plan-26-1210-org-structure.md) | CTI / должности / rel · `0006` |
+| [chat-plan-26-1216-web-ui](../development/notes/chats/chat-plan/chat-plan-26-1216-web-ui.md) | Веб-UI / ontoline (читает `org`, не канон DDL) · `0007` |
 | [chat-plan-26-1124](../development/notes/chats/chat-plan/chat-plan-26-1124-org-lifecycle.md) | План ЖЦ итерации 0 · `0002` |
 | [chat-plan-26-1029](../development/notes/chats/chat-plan/chat-plan-26-1029-states-orgs.md) | План name_form · `0003` |
 | [examples/](../examples/README.md) | Кураторские прецеденты (Sweden → `023`) |
@@ -118,7 +120,7 @@ org_rel (legacy parallel)
 |------|--------|
 | Итерация 0: лицо + `Reor*` | ✅ `013` · **legacy** ER [1124](26-1124_org_lifecycle_er.md) |
 | CTI create/end + `org_life` | ✅ `024`–`027` · **canon** [1210](26-1210_org_lifecycle_cti.md) |
-| Структура party/position/rel | ✅ `028`–`033` · **canon** [1215](26-1215_org_structure.md) |
+| Структура party/position/rel | ✅ `028`–`034` · **canon** [1215](26-1215_org_structure.md) |
 | `org_rel` / `part_of` v0 | ✅ `015` · **legacy** parallel [1126](26-1126_org_rel.md) |
 | Имена + matrix | ✅ `018`–`022` · [26-1203](26-1203_org_names.md) |
 | Seed Sweden (org+имена+уния) | ✅ `023` + `029` + [Sweden.md](../examples/Sweden.md) |

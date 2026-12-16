@@ -51,7 +51,7 @@
 - ✅ P-2.1b / Q15 v1; `028`–`029` (position + SE–NO).  
 - ✅ ★2.3: `030`–`031` party/condo/composition/mgmt + C010 P1t; org_rel legacy параллельно.  
 - ⚠️ Endpoint = суррогатный id (`endpoint_kind`,`ref_id`) — org.id ∩ position.id.  
-- ✅ Taxonomy типов ★3.1 (`032`); layer/UNIQUE ★3.2 (`033`); дальше листья ★3.3.  
+- ✅ Блок 3: taxonomy ★3.1–3.3 · layer ★3.2 · seed ★3.4 (`034`) · ★3.5 отказ SE-composition.  
 - ⚠️ Q16 exclusion head; Q23 регенты.  
 - ⚠️ Person/hold; occupation (Q21).  
 - ✅ Канон `docs/org` [26-1215](../../org/26-1215_org_structure.md).  

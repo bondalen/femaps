@@ -1,9 +1,9 @@
 # ER: оргструктура — party / position / composition / management
 
-**Статус:** **canon** · DDL applied на `maps_db` 2026-12-15 (`028`–`033`) · VERIFY seed OK  
-**Последнее обновление:** 2026-12-15 (★3.2 layer/UNIQUE `033`)  
+**Статус:** **canon** · DDL applied на `maps_db` 2026-12-15…16 (`028`–`034`) · VERIFY seed OK  
+**Последнее обновление:** 2026-12-16 (блок 3: ★3.3–3.5 · `034`)  
 **Решение:** [ADR 003](../project/decisions/003-org-structure-party-position.md)  
-**План:** [chat-plan-26-1210-org-structure.md](../development/notes/chats/chat-plan/chat-plan-26-1210-org-structure.md) · задача `0006` · ★2.3 / ★3.1 / ★3.2  
+**План:** [chat-plan-26-1210-org-structure.md](../development/notes/chats/chat-plan/chat-plan-26-1210-org-structure.md) · задача `0006` · блок 3 ✅  
 **Диаграмма:** [org-structure.mmd](org-structure.mmd)  
 **Накопление:** [note-26-1214 … P-3.1](../development/notes/chats/chat-plan/notes/note-26-1214-org-position-structure-context.md)  
 **Глоссарий:** [glossary.md](glossary.md) §H  
@@ -108,6 +108,7 @@ staff_func
 | [`031_org_structure_party_rel_backfill.sql`](../../scripts/sql/org/031_org_structure_party_rel_backfill.sql) | backfill party/endpoints; copy `org_rel`→composition |
 | [`032_org_rel_type_taxonomy.sql`](../../scripts/sql/org/032_org_rel_type_taxonomy.sql) | composition/management type trees + labels; part_of→unit |
 | [`033_org_rel_layer_unique.sql`](../../scripts/sql/org/033_org_rel_layer_unique.sql) | `layer` de_jure/de_facto; UNIQUE периодов; EXCLUDE overlap |
+| [`034_org_brandenburg_germany_composition.sql`](../../scripts/sql/org/034_org_brandenburg_germany_composition.sql) | brandenburg⊂germany unit 1871…1947 |
 
 Индекс: [notes/sql/README](../development/notes/sql/README.md).
 
@@ -119,7 +120,13 @@ staff_func
 |------|-----------|
 | Король Швеции (один id) | `org_position_head` + names до/после 1973-09-15 |
 | SE–NO 1814-11-04…1905-10-26 | `org_position_additional` `personal_union`; **нет** composition SE↔NO |
-| moscow ⊂ vladimir / ussr; prussia_duchy ⊂ brandenburg | `org_rel_composition` **`unit`** (из `part_of`) |
+| Kalmar / ЕС как part_of SE | **отказ** (★3.5); уния/членство ≠ composition |
+| moscow ⊂ vladimir / ussr; prussia_duchy ⊂ brandenburg | `org_rel_composition` **`unit`** |
+| brandenburg ⊂ germany | `unit` de_jure · eff 1871-01-18…1947-02-25 (`034`) |
+
+### 5.1. Листья taxonomy (★3.3)
+
+Листья v0 (`unit`, `fief`, `transit_*`, `command`, `staff_func`) **достаточны**. Новый код — только если прецедент-seed невыразим текущими (lazy). Sax_Peus transit / польский лён — при появлении seed, не заранее.
 
 ---
 
@@ -127,9 +134,9 @@ staff_func
 
 | Тема | Статус |
 |------|--------|
-| Taxonomy ★3.1 | ✅ `032` (листья дальше — lazy) |
-| de_jure/de_facto · UNIQUE/EXCLUDE | ✅ `033` |
+| Taxonomy ★3.1–3.3 · layer ★3.2 · seed ★3.4/3.5 | ✅ блок 3 |
 | Exclusion UNIQUE head во времени (Q16) | deferred |
 | Регенты (Q23); person/hold | позже |
 | DROP legacy `org_rel` | по боли (после потребителей) |
 | Канон чтения composition vs `org_rel` UI | пока dual-read допустим |
+| Матрица границ ★0.1 | план 0006 |

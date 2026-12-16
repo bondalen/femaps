@@ -4,8 +4,8 @@
 **Путь:** `docs/development/notes/chats/chat-plan/chat-plan-26-1210-org-structure.md`  
 **Дата создания:** 2026-12-10  
 **Последнее обновление:** 2026-12-15  
-**Версия плана:** 0.1.18  
-**Статус:** 🔶 in-progress — ★ **3.2** ✅ (`033`); ★ → **3.3** листья · **0.1** матрица · seed 3.4/3.5
+**Версия плана:** 0.1.19  
+**Статус:** 🔶 in-progress — блок **3** ✅ (`032`–`034`); ★ → **0.1** матрица · ★ **5.1**
 
 **Проект:** femaps  
 **Задача registry:** `0006` (in-progress)  
@@ -13,7 +13,7 @@
 **Сырьё:** [Sweden_26-1210](../../../../archive/chats/Sweden_26-1210.md) · [ER jpeg](../../../../archive/chats/Sweden_26-1210_er.jpeg) · [Sax_Peus_26-1211](../../../../archive/chats/Sax_Peus_26-1211.md) · [note schema-candidates](notes/note-26-1210-sweden-schema-candidates.md)  
 **Куратор Sweden (имена):** [examples/Sweden.md](../../../../examples/Sweden.md) · `023` — **имена вне scope этого плана**  
 **ADR:** [002-org-cti-real-temp](../../../../project/decisions/002-org-cti-real-temp.md) ✅ · [003-org-structure-party-position](../../../../project/decisions/003-org-structure-party-position.md) ✅ (draft ER v1)  
-**Соседи:** [1124 / `0002`](chat-plan-26-1124-org-lifecycle.md) (ЖЦ, `part_of` seed) · [1029 / `0003`](chat-plan-26-1029-states-orgs.md) (полки `name_form`)  
+**Соседи:** [1124 / `0002`](chat-plan-26-1124-org-lifecycle.md) (ЖЦ, `part_of` seed) · [1029 / `0003`](chat-plan-26-1029-states-orgs.md) (полки `name_form`) · [1216 / `0007`](chat-plan-26-1216-web-ui.md) (веб-UI / ontoline — потребляет `org`, не меняет DDL)  
 
 Легенда: ☐ pending · 🔶 in-progress · ✅ completed · ⏸ paused · ⛔ blocked.  
 `★` — критический путь. `‖` — можно параллельно.
@@ -34,8 +34,8 @@
 
 1. ADR: границы Reor / rel / должность; CTI + каркас структуры. 🔶 (ADR 002 ✅ · ADR 003 ✅; матрица 0.1 — добить)  
 2. Минимальный DDL должностей + composition/management (+ уния на данных). ✅ (`028`–`031`; org_rel legacy параллельно)  
-3. Справочник/дерево type composition vs management (lazy) + UNIQUE v0. ✅ (★3.1 `032` · ★3.2 `033`; листья → 3.3)  
-4. ≥1 seed Sweden по связям/унии (не только имена) **или** явный отказ. ✅ (`029` SE–NO personal_union)  
+3. Справочник/дерево type composition vs management (lazy) + UNIQUE v0. ✅ (★3.1–3.3 · `032`/`033`)  
+4. ≥1 seed Sweden по связям/унии (не только имена) **или** явный отказ. ✅ (`029` уния; ★3.5 отказ SE-composition)  
 5. Канон `docs/org` обновлён; сырьё не правит канон напрямую. ✅ (ЖЦ [1210](../../../../org/26-1210_org_lifecycle_cti.md) · структура [1215](../../../../org/26-1215_org_structure.md))  
 
 ### Вне scope
@@ -105,12 +105,12 @@
 │  ├─ 2.4 Прецедент унии (Sweden–Norway)                ✅ ★ (`029` personal_union)
 │  └─ 2.5 Анти-микс: уния ↛ part_of                     ✅ (ADR 003 + seed; 0 part_of SE↔NO)
 │
-├─ 3. org_rel и типизация                             🔶
+├─ 3. org_rel и типизация                             ✅
 │  ├─ 3.1 Корни taxonomy (напр. состав / в пакете)      ✅ ★ (`032` · P-3.1)
 │  ├─ 3.2 Снять/ослабить UNIQUE; слои de_jure/de_facto  ✅ ★ (`033`)
-│  ├─ 3.3 Листья от прецедентов (lazy)                  ☐ ★
-│  ├─ 3.4 Seed: brandenburg⊂germany ‖ с 0002            ☐ ‖
-│  └─ 3.5 Seed: Sweden part_of / уния-через-position    ☐ (уния ✅ в 2.4; part_of SE — по боли)
+│  ├─ 3.3 Листья от прецедентов (lazy)                  ✅ ★ (v0 достаточны; новые — только от конфликта seed)
+│  ├─ 3.4 Seed: brandenburg⊂germany ‖ с 0002            ✅ ‖ (`034` unit 1871…1947)
+│  └─ 3.5 Seed: Sweden part_of / уния-через-position    ✅ (уния=`029`; composition SE для унии/ЕС — отказ)
 │
 ├─ 4. Оккупация / контроль                            ⏸
 │  └─ 4.1 После стабилизации 2–3; кейс SCAP или AT      ☐
@@ -123,12 +123,12 @@
 **Ось:**
 
 ```text
-блок 1 ✅ → ★ 2.x/3.1/3.2 ✅ → 028–033 · канон 1215
-         → ★ 3.3 листья · 0.1 матрица · seed · ★ 5.1
-(P6 DROP Reor*/org_rel legacy — по боли; person/occupation — позже)
+блок 1–3 ✅ → 028–034 · канон 1215
+         → ★ 0.1 матрица · ★ 5.1 · (блок 4 occupation ⏸)
+(P6 DROP Reor*/org_rel legacy — по боли; person — позже)
 ```
 
-**Сейчас ★:** ★ **3.3** листья от прецедентов **или** ★ **0.1** матрица границ.
+**Сейчас ★:** ★ **0.1** матрица границ **или** ★ **5.1** приёмка.
 
 ---
 
@@ -155,7 +155,7 @@
 
 ## 4. Следующий конкретный шаг
 
-★ **3.3** листья taxonomy от прецедентов **или** ★ **0.1** матрица границ.
+★ **0.1** матрица границ (Reor / rel / position / person) **или** ★ **5.1** чеклист приёмки.
 
 ---
 
@@ -196,3 +196,4 @@
 | 2026-12-15 | P-3.1 уточнение: типы ≠ name-контур (без туннелей); ВС состав = `unit`; labels по языкам опц. |
 | 2026-12-15 | ★**3.1** ✅ P-3.1 accepted; applied **`032`**; part_of→unit; канон 1215 §1.1; ★ → 0.1/3.2; план **0.1.17**. |
 | 2026-12-15 | ★**3.2** ✅ applied **`033`**: layer de_jure/de_facto; UNIQUE периодов; EXCLUDE overlap; ★ → 3.3/0.1; план **0.1.18**. |
+| 2026-12-16 | Блок **3** ✅: ★3.3 lazy (без новых листьев); ★3.4 **`034`** brandenburg⊂germany; ★3.5 отказ SE-composition; ★ → 0.1/5.1; план **0.1.19**. |
