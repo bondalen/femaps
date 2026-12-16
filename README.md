@@ -20,7 +20,9 @@ Project **`femaps`** в docs-registry (`10.7.0.1:5432`). CLI: `/home/alex/projec
 | `0002` | ЖЦ org |
 | `0003` | name_form / суверены |
 | `0004` | Установка инструментария |
-| `0005` | Housekeeping docs/scripts |
+| `0005` ✅ | Housekeeping docs/scripts |
+| `0006` | Структура org (лицо / должности / rel) |
+| `0007` 🔶 | Веб-UI / край ontoline.ru ([план](docs/development/notes/chats/chat-plan/chat-plan-26-1216-web-ui.md)) |
 
 ## Каталоги
 

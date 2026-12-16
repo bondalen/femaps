@@ -225,6 +225,7 @@ volumes:
 |-----------|------|
 | **PostGIS 16-3.5** | Хранение бесшовного векторного набора данных |
 | **Martin** (MapLibre) | Отдача vector tiles (MVT) и GeoJSON API |
+| **Публичный край** (план) | `femaps.ontoline.ru` → VPS (TLS/auth/SPA; DNS A ✅ → `176.108.244.252`); Martin/`maps_db` остаются на nb-win — задача registry **`0007`**, [план](development/notes/chats/chat-plan/chat-plan-26-1216-web-ui.md), [ADR 004](project/decisions/004-web-edge-ontoline.md) ✅ |
 
 ### 5.4. Python-пайплайн (WSL Ubuntu 24.04 LTS)
 

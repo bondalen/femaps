@@ -2,7 +2,7 @@
 
 **Версия:** 0.1.0  
 **Дата создания:** 2026-12-10  
-**Последнее обновление:** 2026-12-10  
+**Последнее обновление:** 2026-12-16  
 **Автор:** Александр  
 **План:** [chat-plan-26-1210-docs-system.md](development/notes/chats/chat-plan/chat-plan-26-1210-docs-system.md) · задача registry **`0001`**  
 **Шаблон:** FEMSQ `docs/project-documentation-rules.md` (lite) · ADR 008 (docs-registry)
@@ -118,3 +118,4 @@ DDL: `scripts/sql/org/`, `scripts/sql/maps/` — см. [`scripts/README.md`](../
 |--------|------|-----------|
 | 0.1.0 | 2026-12-10 | Первый lite-канон ролей; registry вместо JSON-задач. |
 | 0.1.1 | 2026-12-10 | Корневой `project/glossary.md`; org §G (CTI); ADR 002. |
+| 0.1.2 | 2026-12-16 | План `0007` web-ui / ontoline edge; ADR 004 draft; VPS в `project-docs.json`. |

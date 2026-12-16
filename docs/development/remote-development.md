@@ -1,9 +1,10 @@
 # Удалённая разработка: Cursor на asus-kubuntu, БД через WireGuard
 
-**Версия:** 0.1.0  
-**Последнее обновление:** 2026-12-10  
+**Версия:** 0.1.3  
+**Последнее обновление:** 2026-12-16  
 **Источник параметров:** [`docs/project/project-docs.json`](../project/project-docs.json)  
-**План:** [chat-plan-26-1210-docs-system.md](notes/chats/chat-plan/chat-plan-26-1210-docs-system.md) · задача **`0001`**
+**План:** [chat-plan-26-1210-docs-system.md](notes/chats/chat-plan/chat-plan-26-1210-docs-system.md) · задача **`0001`**  
+**Веб-край (план):** [chat-plan-26-1216-web-ui.md](notes/chats/chat-plan/chat-plan-26-1216-web-ui.md) · задача **`0007`** · ADR [004](../project/decisions/004-web-edge-ontoline.md) ✅ принято (контур ещё не as-built)
 
 ## Схема
 
@@ -124,6 +125,27 @@ npm run cli -- project get --code femaps
 | local (nb-win) | `localhost` | `5434` | `maps_db` | `maps_user` | `org` |
 
 Пароли **не** хранить в git. Шаблоны — в `.cursor/*.example`; рабочий DSN — в `.cursor/mcp.json`.
+
+## Публичный край (ontoline.ru) — целевой контур
+
+> Статус: топология **принята** ([ADR 004](../project/decisions/004-web-edge-ontoline.md)); развёртывание — план `0007`, не as-built. Детали: [note-26-1216](notes/chats/chat-plan/notes/note-26-1216-web-edge-architecture.md).
+
+```text
+Интернет ──HTTPS──► femaps.ontoline.ru (VPS 10.7.0.1)
+                      TLS · auth · static SPA · reverse proxy
+                         │
+                         ├── /api/*    ──WG──► nb-win 10.7.0.3 (RO API)
+                         └── /tiles/*  ──WG──► nb-win Martin :3000
+                                                └── maps_db :5434 (не в WAN)
+```
+
+| Роль | Хост | Что крутится |
+|------|------|----------------|
+| **Edge** | VPS (`10.7.0.1`) | Caddy/nginx, статика SPA, auth; **не** PostGIS |
+| **Data** | nb-win (`10.7.0.3`) | `maps_db`, Martin, тонкий RO API |
+| **Dev** | asus-kubuntu (`10.7.0.2`) | Cursor, Vite dev → WG к nb-win |
+
+Правила: Postgres/Martin не публиковать в WAN; auth покрывает SPA+API+tiles; при выключенном nb-win — fail closed (502).
 
 ## Сообщение агенту на старте сессии
 

@@ -1,7 +1,7 @@
 # Документация femaps
 
 Карта ролей. Полные правила: [`project-documentation-rules.md`](project-documentation-rules.md) · ADR [`001-docs-registry-lite`](project/decisions/001-docs-registry-lite.md).  
-Задачи: **`0001`** docs-system ✅ · **`0005`** housekeeping (порядок docs/scripts).
+Задачи: **`0001`** docs-system ✅ · **`0005`** housekeeping ✅ · **`0007`** web-ui / ontoline edge 🔶
 
 ## Три слоя (не смешивать)
 
@@ -39,6 +39,7 @@
 | `0004` | [install](development/notes/chats/chat-plan/chat-plan-26-0526-install.md) |
 | `0005` ✅ | [housekeeping](development/notes/chats/chat-plan/chat-plan-26-1210-docs-housekeeping.md) (закрыт) |
 | `0006` | [org structure](development/notes/chats/chat-plan/chat-plan-26-1210-org-structure.md) — лицо / должности / `org_rel` |
+| `0007` 🔶 | [web-ui / ontoline edge](development/notes/chats/chat-plan/chat-plan-26-1216-web-ui.md) — VPS край · nb-win data/Martin · MapLibre |
 
 ## Быстрые ссылки
 

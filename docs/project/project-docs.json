@@ -23,9 +23,54 @@
         "description": "Машины для проверки окружения (.cursorrules). Пароли в git не хранить — только шаблоны DSN и setup-скрипты.",
         "check_order": [
           "nb-win",
-          "asus-kubuntu"
+          "asus-kubuntu",
+          "vps"
         ],
+        "public_edge": {
+          "status": "planned",
+          "task": "0007",
+          "plan": "docs/development/notes/chats/chat-plan/chat-plan-26-1216-web-ui.md",
+          "adr": "docs/project/decisions/004-web-edge-ontoline.md",
+          "dns": "femaps.ontoline.ru",
+          "dns_public_ip": "176.108.244.252",
+          "dns_observed_2026-12-16": "A femaps.ontoline.ru → 176.108.244.252 (Selectel + dig). Apex/www тот же IP. WG Endpoint VPS совпадает.",
+          "edge_host": "vps",
+          "data_host": "nb-win",
+          "notes": "VPS: TLS/auth/static/proxy. nb-win: maps_db + Martin + RO API. Postgres/Martin не в WAN."
+        },
         "machines": {
+          "vps": {
+            "name": "VPS — корень WireGuard / docs_registry / публичный край",
+            "role": "wireguard_hub_and_edge",
+            "hostname_pattern": null,
+            "ssh": {
+              "user": "user1",
+              "host_public": "176.108.244.252",
+              "host_wg": "10.7.0.1",
+              "notes": "С asus: ssh user1@176.108.244.252 (или 10.7.0.1). root/alex — ключи не подходят."
+            },
+            "wireguard": {
+              "host_ip": "10.7.0.1",
+              "notes": "Hub WG; клиенты asus 10.7.0.2, nb-win 10.7.0.3"
+            },
+            "docs_registry": {
+              "host": "10.7.0.1",
+              "port": 5432,
+              "database": "docs_registry",
+              "container_on_server": "fedoc-postgres-age",
+              "notes": "Канон работ; не смешивать с maps_db"
+            },
+            "public_edge": {
+              "planned": true,
+              "services": ["tls", "auth_gate", "static_spa", "reverse_proxy"],
+              "proxy_targets": {
+                "api": "10.7.0.3 (RO API / PostgREST)",
+                "tiles": "10.7.0.3:3000 (Martin)"
+              },
+              "do_not_run": ["postgis", "maps_db", "heavy_jvm", "martin"],
+              "notes": "Слабая VM — только край. План 0007."
+            }
+          },
           "nb-win": {
             "name": "Хост Docker БД (Windows / WSL)",
             "role": "database_host",
@@ -46,6 +91,11 @@
               "password_source": "не в git; см. mcp.maps-db.local.json.example / локальный секрет",
               "schema": "org",
               "notes": "PostGIS на nb-win. С remote — тот же инстанс как 10.7.0.3:5434"
+            },
+            "martin": {
+              "planned_role": "vector_tiles_for_public_edge",
+              "port": 3000,
+              "notes": "Уже в docker-compose; для 0007 — bind/доступ с VPS по WG, не WAN"
             },
             "dbhub": {
               "type": "local",
@@ -132,10 +182,11 @@
     }
   },
   "metadata": {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "created": "2026-12-10",
-    "lastUpdated": "2026-12-10",
+    "lastUpdated": "2026-12-16",
     "plan": "docs/development/notes/chats/chat-plan/chat-plan-26-1210-docs-system.md",
-    "task": "0001"
+    "task": "0001",
+    "notes": "2026-12-16: добавлены vps + public_edge (план 0007); as-built edge ещё нет"
   }
 }
