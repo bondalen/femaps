@@ -39,7 +39,7 @@
 | `0004` | [install](development/notes/chats/chat-plan/chat-plan-26-0526-install.md) |
 | `0005` ✅ | [housekeeping](development/notes/chats/chat-plan/chat-plan-26-1210-docs-housekeeping.md) (закрыт) |
 | `0006` | [org structure](development/notes/chats/chat-plan/chat-plan-26-1210-org-structure.md) — лицо / должности / `org_rel` |
-| `0007` 🔶 | [web-ui / ontoline edge](development/notes/chats/chat-plan/chat-plan-26-1216-web-ui.md) — VPS край · nb-win data/Martin · MapLibre |
+| `0007` 🔶 | [web-ui / ontoline edge](development/notes/chats/chat-plan/chat-plan-26-1216-web-ui.md) — VPS край · nb-win data/Martin · Quasar+fequlib+MapLibre |
 
 ## Быстрые ссылки
 

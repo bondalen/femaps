@@ -119,3 +119,4 @@ DDL: `scripts/sql/org/`, `scripts/sql/maps/` — см. [`scripts/README.md`](../
 | 0.1.0 | 2026-12-10 | Первый lite-канон ролей; registry вместо JSON-задач. |
 | 0.1.1 | 2026-12-10 | Корневой `project/glossary.md`; org §G (CTI); ADR 002. |
 | 0.1.2 | 2026-12-16 | План `0007` web-ui / ontoline edge; ADR 004 draft; VPS в `project-docs.json`. |
+| 0.1.3 | 2026-12-17 | ADR 004: SPA Quasar+fequlib+MapLibre; Spring runtime не на VPS. |

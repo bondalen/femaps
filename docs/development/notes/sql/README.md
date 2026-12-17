@@ -33,10 +33,12 @@
 | 032 | `032_org_rel_type_taxonomy.sql` | composition/management type trees + labels; part_of→unit | ★3.1 · P-3.1 |
 | 033 | `033_org_rel_layer_unique.sql` | layer de_jure/de_facto; UNIQUE периодов; EXCLUDE overlap | ★3.2 |
 | 034 | `034_org_brandenburg_germany_composition.sql` | brandenburg⊂germany unit | ★3.4 |
+| 035 | `035_maps_ro_role.sql` | RO-роль `maps_ro` для PostgREST | `0007` ★3.3.1 |
 
 Порядок: возрастание номеров; не применять `018+` без `013`/`015` по зависимостям плана.  
 `024`–`027` требуют `013`+seed; **не** DROP `org_reor_*` в этих пакетах (P6 позже).  
-`028`–`034` — структура / taxonomy / seed composition.
+`028`–`034` — структура / taxonomy / seed composition.  
+`035` — доступ API (не канон модели).
 
 ## maps (railways / пилот)
 

@@ -1,7 +1,7 @@
 # Удалённая разработка: Cursor на asus-kubuntu, БД через WireGuard
 
-**Версия:** 0.1.3  
-**Последнее обновление:** 2026-12-16  
+**Версия:** 0.1.4  
+**Последнее обновление:** 2026-12-17  
 **Источник параметров:** [`docs/project/project-docs.json`](../project/project-docs.json)  
 **План:** [chat-plan-26-1210-docs-system.md](notes/chats/chat-plan/chat-plan-26-1210-docs-system.md) · задача **`0001`**  
 **Веб-край (план):** [chat-plan-26-1216-web-ui.md](notes/chats/chat-plan/chat-plan-26-1216-web-ui.md) · задача **`0007`** · ADR [004](../project/decisions/004-web-edge-ontoline.md) ✅ принято (контур ещё не as-built)
@@ -141,9 +141,9 @@ npm run cli -- project get --code femaps
 
 | Роль | Хост | Что крутится |
 |------|------|----------------|
-| **Edge** | VPS (`10.7.0.1`) | Caddy/nginx, статика SPA, auth; **не** PostGIS |
+| **Edge** | VPS (`10.7.0.1`) | nginx, статика SPA (Quasar+fequlib build), auth; **не** PostGIS/JVM |
 | **Data** | nb-win (`10.7.0.3`) | `maps_db`, Martin, тонкий RO API |
-| **Dev** | asus-kubuntu (`10.7.0.2`) | Cursor, Vite dev → WG к nb-win |
+| **Dev** | asus-kubuntu (`10.7.0.2`) | Cursor, Quasar/Vite dev → WG к nb-win; feQuLib соседним клоном |
 
 Правила: Postgres/Martin не публиковать в WAN; auth покрывает SPA+API+tiles; при выключенном nb-win — fail closed (502).
 

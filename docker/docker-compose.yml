@@ -23,5 +23,22 @@ services:
       - maps-postgis
     restart: unless-stopped
 
+  # RO API for femaps edge (план 0007). Порт 3001 на хосте → PostgREST :3000 в контейнере.
+  # С VPS: http://10.7.0.3:3001/  (не публиковать в WAN; auth на nginx).
+  maps-postgrest:
+    image: postgrest/postgrest:v12.2.8
+    container_name: maps-postgrest
+    ports:
+      - "3001:3000"
+    environment:
+      PGRST_DB_URI: postgresql://maps_ro:maps_ro_pass@maps-postgis:5432/maps_db
+      PGRST_DB_SCHEMAS: org
+      PGRST_DB_ANON_ROLE: maps_ro
+      PGRST_DB_EXTRA_SEARCH_PATH: public
+      PGRST_OPENAPI_MODE: disabled
+    depends_on:
+      - maps-postgis
+    restart: unless-stopped
+
 volumes:
   maps_postgis_data:

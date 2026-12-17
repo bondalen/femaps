@@ -36,7 +36,9 @@
           "dns_observed_2026-12-16": "A femaps.ontoline.ru → 176.108.244.252 (Selectel + dig). Apex/www тот же IP. WG Endpoint VPS совпадает.",
           "edge_host": "vps",
           "data_host": "nb-win",
-          "notes": "VPS: TLS/auth/static/proxy. nb-win: maps_db + Martin + RO API. Postgres/Martin не в WAN."
+          "notes": "VPS: TLS/auth/static/proxy (не JVM). SPA: Quasar+fequlib+MapLibre (build→статика). nb-win: maps_db + Martin + RO API. Postgres/Martin не в WAN.",
+          "spa_stack": ["vue3", "quasar", "fequlib", "maplibre"],
+          "fequlib_path": "/home/alex/projects/java/spring/vue/feQuLib"
         },
         "machines": {
           "vps": {

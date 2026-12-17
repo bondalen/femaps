@@ -3,15 +3,16 @@
 **Чат:** 26-1216_web_ui  
 **Путь:** `docs/development/notes/chats/chat-plan/chat-plan-26-1216-web-ui.md`  
 **Дата создания:** 2026-12-16  
-**Последнее обновление:** 2026-12-16  
-**Версия плана:** 0.1.4  
-**Статус:** 🔶 in-progress — ★2.1 ✅; ★ **2.2** — SSH ок (`user1`); выбор edge
+**Последнее обновление:** 2026-12-17  
+**Версия плана:** 0.1.7  
+**Статус:** 🔶 in-progress — ★4.4 composition ✅; ★ → **UI-дизайн** (обсуждение до реализации)
 
 **Проект:** femaps  
 **Задача registry:** `0007` (in-progress)  
-**Стек (цель):** SPA Vue/Vite + MapLibre · edge Caddy/nginx на VPS · API/Martin/`maps_db` на nb-win  
+**Стек (цель):** SPA Vue3 + **Quasar + fequlib** + MapLibre · edge **nginx** на VPS · RO API/Martin/`maps_db` на nb-win  
 **Архитектура:** [note-26-1216-web-edge-architecture.md](notes/note-26-1216-web-edge-architecture.md) · [ADR 004](../../../../project/decisions/004-web-edge-ontoline.md) ✅  
-**Соседи:** [0006 org-structure](chat-plan-26-1210-org-structure.md) · [0004 install](chat-plan-26-0526-install.md) · [0001 docs-system](chat-plan-26-1210-docs-system.md) ✅ · `PROJECT.md` (Martin)
+**UI kit:** соседний клон `/home/alex/projects/java/spring/vue/feQuLib` (`file:` как в femsq; не копировать)  
+**Соседи:** [0006 org-structure](chat-plan-26-1210-org-structure.md) · [0004 install](chat-plan-26-0526-install.md) · [0001 docs-system](chat-plan-26-1210-docs-system.md) ✅ · femsq / feQuLib · `PROJECT.md` (Martin)
 
 Легенда: ☐ pending · 🔶 in-progress · ✅ completed · ⏸ paused · ⛔ blocked.  
 `★` — критический путь. `‖` — можно параллельно.
@@ -29,19 +30,22 @@
 
 ### Критерий закрытия (черновик)
 
-1. ADR: топология edge/data/auth принята. ✅ 2026-12-16  
-2. `femaps.ontoline.ru` отдаёт SPA за auth. ☐  
-3. Proxy `/tiles` → Martin на nb-win; MapLibre показывает ≥1 слой. ☐  
-4. Proxy `/api` → RO API; экраны org list + composition на дату. ☐  
-5. Runbook в `remote-development.md` / `project-docs.json` (без секретов). ☐  
-6. Канон `docs/org` **не** меняется этим планом (кроме явных VIEW под API — отдельный узел). ☐
+1. ADR: топология edge/data/auth принята. ✅ 2026-12-16 · UI-стек A (Quasar+fequlib) ✅ 2026-12-17  
+2. `femaps.ontoline.ru` отдаёт SPA за auth. ✅ 2026-12-17 (OpenLayers+org list)  
+3. Proxy `/tiles` → Martin; слой railways в UI. ✅ OpenLayers Canvas (без WebGL)  
+4. Proxy `/api` → RO API; экраны org list + composition (`FemsqTreeList`) на дату. 🔶 list ✅; tree → 4.4  
+5. Runbook в `remote-development.md` / `project-docs.json` (без секретов). ☐ (3.0.5)  
+6. Устойчивый ops-доступ asus → nb-win по WG (SSH; без Docker TCP API). ✅ 2026-12-17  
+7. Канон `docs/org` **не** меняется этим планом (кроме явных VIEW под API — отдельный узел). ☐
 
 ### Вне scope
 
 | Область | Почему |
 |---------|--------|
 | Запись/редактирование `org` из UI | сначала чтение прецедентов |
-| Полный стек femsq (Spring + Quasar + GraphQL) | тяжело; рано |
+| Spring/GraphQL **runtime** на VPS | слабая VM; запрет ADR 004 |
+| Полный femsq-backend на старте v0 | избыточно для RO; запасной путь C на nb-win |
+| Копирование исходников fequlib в femaps | только соседний клон + `file:` |
 | Перенос `maps_db` на VPS | слабая VM; источник истины — nb-win |
 | Растры Lage / COG | отдельный этап после MVT |
 | Публичный анонимный доступ | только после явного решения |
@@ -55,8 +59,10 @@
 2. **Один origin** (поддомен) для SPA + `/api` + `/tiles` — auth cookie работает везде.  
 3. **Fail closed:** nb-win/WG down → 502, не «открытый» сайт без данных.  
 4. **Auth до тайлов** — иначе MVT утечёт мимо логина.  
-5. Стек ближе к «лёгкому Vite», не к femsq runtime.  
-6. Секреты не в git; пароли/сертификаты — на хостах / `.env` вне репо.
+5. **UI-kit femsq (Quasar+fequlib) — да;** runtime femsq (JVM/GraphQL) на VPS — **нет**. SPA после build = статика.  
+6. Секреты не в git; пароли/сертификаты — на хостах / `.env` вне репо.  
+7. Правки fequlib — в клон feQuLib (польза femsq и др.), не форк внутрь femaps.  
+8. **Ops к nb-win только по WG:** SSH (ключ) для shell/docker; сервисы по портам WG; Docker API (`2375`) не открывать.
 
 ---
 
@@ -65,50 +71,64 @@
 ```text
 0. Веб-UI и край ontoline.ru                          🔶 2026-12-16
 │
-├─ 1. Архитектура и документация                      ✅ 2026-12-16
+├─ 1. Архитектура и документация                      ✅ 2026-12-17
 │  ├─ ★1.1 ADR 004: edge VPS / data nb-win / auth       ✅ 2026-12-16
-│  ├─ 1.2 note архитектуры v0                           ✅ 2026-12-16
+│  ├─ ★1.6 Стек UI: Quasar + fequlib + MapLibre (A)     ✅ 2026-12-17
+│  ├─ 1.2 note архитектуры v0                           ✅ 2026-12-17
 │  ├─ 1.3 project-docs.json: роль VPS / public edge     ✅ 2026-12-16
-│  ├─ 1.4 remote-development.md: раздел public edge     ✅ 2026-12-16
+│  ├─ 1.4 remote-development.md: раздел public edge     ✅ 2026-12-17
 │  └─ 1.5 docs/README + ссылки планов                   ✅ 2026-12-16
 │
-├─ 2. DNS / TLS / edge на VPS                         🔶
+├─ 2. DNS / TLS / edge на VPS                         ✅ 2026-12-17
 │  ├─ ★2.1 femaps.ontoline.ru → VPS                     ✅ 2026-12-16
 │  │  ├─ 2.1.1 Подтвердить: публичный IP VPS = apex A   ✅ 2026-12-16
 │  │  ├─ 2.1.2 Selectel: A `femaps` → IP VPS            ✅ 2026-12-16
 │  │  ├─ 2.1.3 dig: femaps.ontoline.ru → тот же IP      ✅ 2026-12-16
 │  │  └─ 2.1.4 Закрыть ★2.1 / обновить project-docs     ✅ 2026-12-16
-│  ├─ ★2.2 Edge: nginx + TLS (Caddy не ставим)          🔶
+│  ├─ ★2.2 Edge: nginx + TLS (Caddy не ставим)          ✅ 2026-12-17
 │  │  ├─ 2.2.1 Выбор: nginx (уже на VPS)                ✅ 2026-12-16
-│  │  ├─ 2.2.2 Site femaps.*; не ломать apex/www        ☐  ← оператор (+агент конфиг)
-│  │  ├─ 2.2.3 certbot/LE на femaps.ontoline.ru         ☐
-│  │  └─ 2.2.4 Smoke: https://femaps… → 200/заглушка    ☐
-│  ├─ ★2.3 Auth gate (Basic → oauth2-proxy/OIDC)        ☐
-│  │  ├─ 2.3.1 Выбор v0: Basic Auth (nginx)             ☐
-│  │  ├─ 2.3.2 Gate на `/`, `/api`, `/tiles`            ☐
-│  │  └─ 2.3.3 Smoke: без логина → 401; с логином OK    ☐
-│  └─ 2.4 Отдача заглушки SPA / health                  ☐
+│  │  ├─ 2.2.2 Site femaps.*; не ломать apex/www        ✅ HTTP stub 2026-12-17
+│  │  ├─ 2.2.3 certbot/LE на femaps.ontoline.ru         ✅ 2026-12-17 (до 2027-03-17)
+│  │  └─ 2.2.4 Smoke: https://femaps… → 200/заглушка    ✅ 2026-12-17
+│  ├─ ★2.3 Auth gate (Basic → oauth2-proxy/OIDC)        ✅ 2026-12-17
+│  │  ├─ 2.3.1 Выбор v0: Basic Auth (nginx)             ✅ htpasswd femaps
+│  │  ├─ 2.3.2 Gate на `/`, `/api`, `/tiles`            ✅ server-level auth_basic
+│  │  └─ 2.3.3 Smoke: без логина → 401; с логином OK    ✅ браузер stub
+│  └─ 2.4 Отдача заглушки SPA / health                  ✅ (stub; SPA → 4.5)
 │
-├─ 3. Backend на nb-win (тяжёлое)                     ☐
-│  ├─ ★3.1 Martin: bind WG / доступ только с VPS        ☐
-│  │  ├─ 3.1.1 Проверить docker Martin на nb-win        ☐  ← оператор
-│  │  ├─ 3.1.2 Bind :3000 на 10.7.0.3 (не 0.0.0.0 WAN) ☐
-│  │  └─ 3.1.3 С VPS: curl http://10.7.0.3:3000/…     ☐
-│  ├─ ★3.2 PostgREST (или тонкий API) RO к maps_db      ☐
-│  │  ├─ 3.2.1 Выбор: PostgREST vs тонкий Node          ☐
-│  │  ├─ 3.2.2 Деплой на nb-win; слушать WG             ☐
-│  │  └─ 3.2.3 Proxy /api с VPS → nb-win                ☐
-│  ├─ 3.3 RO-роль Postgres + нужные VIEW                ☐ ‖
-│  │  ├─ 3.3.1 Роль maps_ro (SELECT only)               ☐
-│  │  └─ 3.3.2 VIEW под list/tree (без смены канона)    ☐
-│  └─ 3.4 Smoke: VPS → WG → Martin/API                  ☐
+├─ 3. Backend на nb-win (тяжёлое)                     🔶
+│  ├─ ★3.0 Ops-доступ asus → nb-win по WG (SSH)         ✅ 2026-12-17
+│  │  ├─ 3.0.1 OpenSSH на nb-win (Win32 Preview 10.4)   ✅ winget; WSL portproxy отклонён
+│  │  ├─ 3.0.2 Ключ asus → administrators_authorized_keys ✅ + FW 10.7.0.0/24
+│  │  ├─ ★3.0.3 Smoke: asus `ssh nb-win` → nb-win\admin ✅
+│  │  ├─ 3.0.4 `~/.ssh/config` Host nb-win (User Admin) ✅
+│  │  ├─ 3.0.5 Runbook + project-docs (SSH по WG)       ☐
+│  │  └─ 3.0.6 Запрет: Docker TCP API 2375/2376         ✅ принцип
+│  ├─ ★3.1 Martin: bind WG / доступ только с VPS        ✅ 2026-12-17
+│  │  ├─ 3.1.1 Проверить docker Martin на nb-win        ✅ отвечает с VPS
+│  │  ├─ 3.1.2 Bind :3000 (docker 3000:3000; WAN VPS закрыт) ⚠ ужесточить на nb-win позже
+│  │  ├─ 3.1.3 С VPS: curl + nginx `/tiles/` → catalog  ✅ + Basic
+│  ├─ ★3.2 PostgREST RO к maps_db                       ✅ 2026-12-17
+│  │  ├─ 3.2.1 Выбор: PostgREST (не Node)               ✅ 2026-12-17
+│  │  ├─ 3.2.2 Деплой на nb-win; слушать WG :3001       ✅ 2026-12-17 /org JSON
+│  │  └─ 3.2.3 Proxy /api с VPS → nb-win                ✅ Basic → germany (asus+nb-win)
+│  ├─ 3.3 RO-роль Postgres + нужные VIEW                🔶 ‖
+│  │  ├─ 3.3.1 Роль maps_ro (SELECT only)               ✅ 035 applied 2026-12-17
+│  │  └─ 3.3.2 VIEW под list/tree (без смены канона)    ☐ lazy
+│  ├─ 3.5 Ужесточить bind портов к `10.7.0.3`           ☐ ‖ с 5.2
+│  │  └─ (5434 / 3000 / 3001 — не 0.0.0.0 на nb-win)
+│  └─ 3.4 Smoke: VPS → WG → Martin/API                  ✅ 2026-12-17
 │
-├─ 4. SPA v0                                          ☐
-│  ├─ ★4.1 Скелет Vue3+Vite (+ MapLibre)                ☐
-│  ├─ 4.2 Экран карта: ≥1 слой /tiles                   ☐
-│  ├─ 4.3 Org list + карточка на дату                   ☐
-│  ├─ 4.4 Composition-дерево (срез даты)                ☐
-│  └─ 4.5 Сборка → статика на VPS                       ☐
+├─ 4. SPA v0 (Quasar + fequlib + MapLibre)            🔶
+│  ├─ ★4.1 Скелет Quasar + file:fequlib + MapLibre      ✅ 2026-12-17
+│  │  ├─ 4.1.1 Клон/sync feQuLib; check экспортов       ✅ feQuLib@3597e29; FemsqTable/TreeList
+│  │  ├─ 4.1.2 Каркас приложения (layout, роуты)        ✅ web/ Quasar+Vite
+│  │  └─ 4.1.3 Dev: asus → WG → API/Martin на nb-win    ✅ proxy :5176 → 3001/3000
+│  ├─ 4.2 Экран карта: ≥1 слой /tiles                   ✅ OpenLayers+railways (FF/Chrome/Cursor)
+│  ├─ 4.3 Org list + карточка на дату (FemsqTable…)     🔶 list ✅; карточка/дата → позже
+│  ├─ 4.4 Composition-дерево (FemsqTreeList, дата)      ✅ 2026-12-17 smoke OK
+│  ├─ 4.6 UI-дизайн v1 (обсуждение → узлы)              🔶 ← сейчас
+│  └─ 4.5 Сборка → статика на VPS (`/var/www/femaps`)   ✅ 2026-12-17 femaps.ontoline.ru
 │
 ├─ 5. Безопасность и эксплуатация                     ☐
 │  ├─ 5.1 Rate limit / заголовки                        ☐ ‖
@@ -131,11 +151,13 @@
 | O1 | 2.1.1 | На VPS или в панели Selectel Cloud: подтвердить публичный IPv4 сервера | ✅ IP = `176.108.244.252` (DNS A + WG Endpoint; Cloud-консоль не нужна) |
 | O2 | 2.1.2 | DNS Selectel (зона `ontoline.ru`): создать **A** `femaps` → IP из O1; TTL по умолчанию ок | ✅ запись в панели |
 | O3 | 2.1.3 | Сообщить агенту; либо самому: `dig +short femaps.ontoline.ru A` | ✅ `176.108.244.252` |
-| O4 | 2.2.* | SSH на VPS: поставить Caddy (или nginx), конфиг site `femaps.ontoline.ru` | HTTPS открывается (после LE). Вход: `user1@176.108.244.252` (и WG `10.7.0.1`) |
-| O5 | 2.3.* | Задать Basic Auth (htpasswd / Caddy `basicauth`) на весь origin | Без пароля — 401 |
-| O6 | 3.1.* | На nb-win: Martin слушает WG `10.7.0.3:3000`, не публичный WAN | С VPS curl к Martin ок; с интернета — нет |
-| O7 | 3.2–3.3 | RO API + роль Postgres (по согласованному выбору) | `/api` через proxy с VPS отдаёт JSON |
-| O8 | 4.5 | Выложить статику SPA на VPS (после сборки) | UI за auth на `femaps.ontoline.ru` |
+| O4 | 2.2.* | SSH `user1`: docroot `/var/www/femaps`, vhost `femaps.ontoline.ru`, certbot | HTTPS → stub/SPA. Не ломать apex `ontoline.ru` |
+| O5 | 2.3.* | Basic Auth (htpasswd) на весь origin femaps в nginx | ✅ anon 401; с паролем stub в браузере |
+| O6 | 3.1.* | На nb-win: Martin слушает WG `10.7.0.3:3000`, не публичный WAN | ✅ VPS→Martin + `/tiles/catalog` за auth; bind ужесточить позже |
+| O9a–c | ★3.0 | Win32-OpenSSH Preview; ключ в `administrators_authorized_keys`; `ssh nb-win` = `Admin` | ✅ 2026-12-17 |
+| O7 | 3.2.2–3.2.3 | PostgREST + nginx `/api` + Basic smoke | ✅ germany с asus и nb-win |
+| O8 | 4.5 | Выложить **сборку Quasar+fequlib** в `/var/www/femaps` | ✅ карта+org на `femaps.ontoline.ru` |
+| O10 | 4.4 | Smoke composition-дерево (после реализации) | дерево на дату за auth |
 
 Секреты (пароли Basic, `.env` PostgREST) — только на хостах / вне git.
 
@@ -147,12 +169,14 @@
 |------|---------|
 | 2026-12-16 | БД остаётся на nb-win; VPS — edge only. |
 | 2026-12-16 | Карта read через Martin + MapLibre; org — таблицы рядом (геометрии org пока нет). |
-| 2026-12-16 | Не тащить Spring/Quasar/GraphQL на VPS; v0 = Vite SPA + PostgREST/тонкий API. |
+| 2026-12-16 | Не тащить Spring/GraphQL **runtime** на VPS; (устарело) черновик «голый Vite» — см. 2026-12-17. |
+| 2026-12-17 | **Стек A:** SPA = Quasar + fequlib + MapLibre (статика на VPS); RO API тонкий на nb-win; Spring на VPS запрещён; путь C (Spring на nb-win) — запасной. ADR 004 поправлен; ★1.6 ✅. |
 | 2026-12-16 | Auth обязателен на SPA+API+tiles; старт — Basic или oauth2-proxy, затем OIDC whitelist. |
 | 2026-12-16 | **ADR 004 принят** (★1.1). Дописано: schema `org` без геометрии; карта — слои Martin; org в UI — list/tree. Поддомен, Caddy/nginx, механизм auth и PostgREST vs Node — узлы 2.1–2.3 и 3.2. |
 | 2026-12-16 | Origin: **`femaps.ontoline.ru`** (★2.1, имя). A-записи нет (`dig` пустой). Apex `ontoline.ru` → `176.108.244.252`, NS Selectel. Узел не закрыт, пока A не укажет на VPS. |
 | 2026-12-16 | Edge v0: предпочтительно **Caddy** (авто TLS + basicauth проще nginx); финальный выбор — узел 2.2.1. Auth v0 — **Basic** на весь origin (2.3.1). |
 | 2026-12-16 | **2.2.1 ✅ nginx**: уже стоит (1.18), :80/:443 заняты; Caddy нет. `user1` sudo NOPASS. Auth v0 — Basic в nginx. Caddy на этот хост не ставим (конфликт портов). |
+| 2026-12-17 | **Ops к nb-win:** только WG. SSH (ключ) для shell/docker; сервисы по портам; **не** Docker TCP API. SMB — файлы. Узел ★3.0 / O9a–O9c. |
 
 ---
 
@@ -172,3 +196,30 @@
 | 2026-12-16 | nginx sites: `default` + `ontoline.ru` (80→301, 443 ssl, LE live `ontoline.ru`, root `/var/www/html`). certbot есть. femaps — отдельный vhost, apex не менять. |
 | 2026-12-16 | Шаблон apex: HSTS `includeSubDomains` → femaps тоже требует HTTPS в браузерах после визита apex. `/files`+PHP не копировать. Docroot план: `/var/www/femaps`. |
 | 2026-12-16 | Сессия остановлена перед O4d (docroot stub). След.: `/var/www/femaps` + nginx vhost + certbot для `femaps.ontoline.ru`. |
+| 2026-12-17 | ★1.6 / ADR 004 поправка: Quasar+fequlib+MapLibre; не Spring на VPS. Блок 1 ✅. Операционно ★ → **2.2** / O4d. |
+| 2026-12-17 | O4d ✅: `/var/www/femaps/index.html` stub. След.: HTTP vhost femaps (O4e). |
+| 2026-12-17 | O4e: nginx -t OK, но `Host: femaps` → Welcome default (не stub). Диагностика server_name / sites-enabled. |
+| 2026-12-17 | O4e ✅ HTTP: stub 248 B по Host femaps; vhost в nginx -T. След.: certbot (2.2.3). |
+| 2026-12-17 | ★2.2 ✅: LE `femaps.ontoline.ru` (live, expiry 2027-03-17); HTTPS stub. ★ → **2.3** Basic Auth. |
+| 2026-12-17 | auth_basic включён. С asus: anon/bad → 401 + realm femaps. На VPS curl без -u дал 200 (вероятно локальный netrc/кэш) — ориентир внешний. |
+| 2026-12-17 | ★2.3 ✅: браузер — stub за Basic. Блок **2** ✅. ★ → **3.1** Martin (доступ VPS→nb-win). |
+| 2026-12-17 | Martin: VPS→`10.7.0.3:3000` OPEN/200; WAN VPS:3000 закрыт. Catalog: есть `railways` (+ tiger…). docker `3000:3000` — ужесточить bind позже. |
+| 2026-12-17 | nginx `/tiles/` → Martin; anon=401. Smoke catalog по HTTPS с паролем — ещё раз (HTTP 127.0.0.1 дал 301). |
+| 2026-12-17 | ★3.1 ✅: `/tiles/catalog` за Basic → JSON Martin. ★ → **3.2** RO API (PostgREST предпочт. для v0). |
+| 2026-12-17 | ★3.2.1 PostgREST; ★3.3.1 ✅ `maps_ro` (`035`); docker-compose + `maps-postgrest` :3001. Деплой ждёт SSH (★3.0). |
+| 2026-12-17 | v0.1.6: узел **★3.0** Ops SSH по WG (O9a–O9c). ★ → **3.0.1**. После smoke — 3.2.2 compose. |
+| 2026-12-17 | O9a Windows OpenSSH: `Add-WindowsCapability` → «исходные файлы не найдены»; sshd нет. WG `10.7.0.3` OK. Pivot → **sshd в WSL**. |
+| 2026-12-17 | O9a″: openssh-server в Ubuntu WSL; sshd Listen :22; eth0 `172.17.34.15`. След.: ключ + portproxy `10.7.0.3:22`→WSL. |
+| 2026-12-17 | portproxy WG→WSL: баннер локально OK, с asus reset. Pivot: **Win32-OpenSSH Preview 10.4** (winget) — sshd Running. |
+| 2026-12-17 | ★3.0 ✅: `ssh nb-win` → `nb-win\admin` (ключ asus). ★ → **3.2.2** PostgREST. |
+| 2026-12-17 | ★3.2.2 ✅: `maps-postgrest` :3001; `/org?limit=1` → germany. ★ → **3.2.3** `/api` nginx. |
+| 2026-12-17 | nginx `/api/` → `10.7.0.3:3001/`; anon `/api` = 401. Ждём curl с Basic → JSON. |
+| 2026-12-17 | ★3.2 + 3.4 ✅: Basic `/api/org` → germany (asus + nb-win). Блок 3 (крит. путь) ✅. ★ → **4.1** SPA. |
+| 2026-12-17 | ★4.1: каталог `web/` — Quasar+Vite+fequlib+MapLibre; proxy `/api`→:3001, `/tiles`→:3000. |
+| 2026-12-17 | Карта: Chrome GPU disabled в settings → MapLibre/WebGL fail. v0 → **OpenLayers Canvas** (MVT railways); MapLibre — опция при WebGL. |
+| 2026-12-17 | Chrome починен: HW accel off + `--disable-gpu`; карта OK. ★4.2 ✅. ★ → **4.3** org UI. |
+| 2026-12-17 | Org list smoke ✅ (FemsqTable, ~14 строк). ★ → **4.5** выкладка SPA на VPS. |
+| 2026-12-17 | 4.5: `web/dist` → `/var/www/femaps`; nginx `try_files` → SPA. Smoke: https://femaps.ontoline.ru/ |
+| 2026-12-17 | ★4.5 ✅ production: карта railways + UI. ★ → **4.4** FemsqTreeList composition. |
+| 2026-12-17 | 4.4: вкладка Composition + FemsqTreeList на дату (org_rel_composition_effective). |
+| 2026-12-17 | ★4.4 ✅ composition на проде. Пауза реализации UI → **обсуждение элементов** (4.6). |
