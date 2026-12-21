@@ -3,9 +3,9 @@
 **Чат:** 26-1216_web_ui  
 **Путь:** `docs/development/notes/chats/chat-plan/chat-plan-26-1216-web-ui.md`  
 **Дата создания:** 2026-12-16  
-**Последнее обновление:** 2026-12-17  
-**Версия плана:** 0.1.7  
-**Статус:** 🔶 in-progress — ★4.4 composition ✅; ★ → **UI-дизайн** (обсуждение до реализации)
+**Последнее обновление:** 2026-12-21  
+**Версия плана:** 0.1.11  
+**Статус:** 🔶 in-progress — ★ → **4.6** UI-дизайн; `org_real` поиск + имена; темы FEMSQ; сплиттер карточки; телефон
 
 **Проект:** femaps  
 **Задача registry:** `0007` (in-progress)  
@@ -36,7 +36,7 @@
 4. Proxy `/api` → RO API; экраны org list + composition (`FemsqTreeList`) на дату. 🔶 list ✅; tree → 4.4  
 5. Runbook в `remote-development.md` / `project-docs.json` (без секретов). ☐ (3.0.5)  
 6. Устойчивый ops-доступ asus → nb-win по WG (SSH; без Docker TCP API). ✅ 2026-12-17  
-7. Канон `docs/org` **не** меняется этим планом (кроме явных VIEW под API — отдельный узел). ☐
+7. Канон `docs/org` **не** меняется этим планом (кроме явных VIEW под API — отдельный узел). 🔶 `036` search VIEW
 
 ### Вне scope
 
@@ -114,7 +114,7 @@
 │  │  └─ 3.2.3 Proxy /api с VPS → nb-win                ✅ Basic → germany (asus+nb-win)
 │  ├─ 3.3 RO-роль Postgres + нужные VIEW                🔶 ‖
 │  │  ├─ 3.3.1 Роль maps_ro (SELECT only)               ✅ 035 applied 2026-12-17
-│  │  └─ 3.3.2 VIEW под list/tree (без смены канона)    ☐ lazy
+│  │  └─ 3.3.2 VIEW под list/tree (без смены канона)    🔶 `036` org_real_name_search
 │  ├─ 3.5 Ужесточить bind портов к `10.7.0.3`           ☐ ‖ с 5.2
 │  │  └─ (5434 / 3000 / 3001 — не 0.0.0.0 на nb-win)
 │  └─ 3.4 Smoke: VPS → WG → Martin/API                  ✅ 2026-12-17
@@ -125,9 +125,11 @@
 │  │  ├─ 4.1.2 Каркас приложения (layout, роуты)        ✅ web/ Quasar+Vite
 │  │  └─ 4.1.3 Dev: asus → WG → API/Martin на nb-win    ✅ proxy :5176 → 3001/3000
 │  ├─ 4.2 Экран карта: ≥1 слой /tiles                   ✅ OpenLayers+railways (FF/Chrome/Cursor)
-│  ├─ 4.3 Org list + карточка на дату (FemsqTable…)     🔶 list ✅; карточка/дата → позже
+│  ├─ 4.3 Org list + карточка на дату (FemsqTable…)     🔶 поиск имён + верх карточки; дата → позже
 │  ├─ 4.4 Composition-дерево (FemsqTreeList, дата)      ✅ 2026-12-17 smoke OK
 │  ├─ 4.6 UI-дизайн v1 (обсуждение → узлы)              🔶 ← сейчас
+│  │     note: [note-26-1218-web-ui-design.md](notes/note-26-1218-web-ui-design.md)
+│  │     первый объём: шапка ru/en · `/org` поиск + имена; темы FEMSQ + сплиттер под именами; телефон; осмотр → следующие сегменты
 │  └─ 4.5 Сборка → статика на VPS (`/var/www/femaps`)   ✅ 2026-12-17 femaps.ontoline.ru
 │
 ├─ 5. Безопасность и эксплуатация                     ☐
@@ -223,3 +225,7 @@
 | 2026-12-17 | ★4.5 ✅ production: карта railways + UI. ★ → **4.4** FemsqTreeList composition. |
 | 2026-12-17 | 4.4: вкладка Composition + FemsqTreeList на дату (org_rel_composition_effective). |
 | 2026-12-17 | ★4.4 ✅ composition на проде. Пауза реализации UI → **обсуждение элементов** (4.6). |
+| 2026-12-18 | Handoff: UI-дизайн → **новый чат** (task `0007` / ★4.6). Note `notes/note-26-1218-web-ui-design.md`. Ops-чат: `186946a7-b92d-49e6-a3a9-f4611ffcfc69`. |
+| 2026-12-21 | ★4.6: согласован первый объём `org_real` — поиск всех имён (server) + дерево имён сверху; хром ru/en. Остальное после осмотра. Реализация + VIEW `036`. |
+| 2026-12-21 | Осмотр: UI и фильтр OK. Темы FEMSQ (Kimbie Dark / VS Light) + сплиттер под именами на карточке `org_real`. Прод не выкладывать. |
+| 2026-12-21 | Кнопка фильтров поиска: `v-model:filters-visible`. Телефон в UI: шапка в два ряда; `/org` список или карточка. Прод не выкладывать. |

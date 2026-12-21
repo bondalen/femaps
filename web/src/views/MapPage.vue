@@ -21,10 +21,13 @@ import MVT from 'ol/format/MVT';
 import { fromLonLat } from 'ol/proj';
 import { Stroke, Style } from 'ol/style';
 
+import { useUiLang } from '@/i18n/uiLang';
+
 import 'ol/ol.css';
 
+const { t } = useUiLang();
 const mapEl = ref<HTMLElement | null>(null);
-const status = ref('Загрузка карты…');
+const status = ref(t('mapLoading'));
 let map: Map | null = null;
 
 type MartinCatalog = { tiles?: Record<string, unknown> };
@@ -40,7 +43,7 @@ function pickSourceId(raw: MartinCatalog & Record<string, unknown>): string {
       : raw;
   if ('railways' in bag) return 'railways';
   const keys = Object.keys(bag).filter((k) => k !== 'fonts' && k !== 'sprites');
-  if (!keys.length) throw new Error('catalog empty');
+  if (!keys.length) throw new Error(t('mapCatalogEmpty'));
   return keys[0];
 }
 
@@ -93,9 +96,9 @@ onMounted(async () => {
     }
 
     status.value =
-      `OpenLayers · слой: ${sourceId}` +
+      `OpenLayers · ${t('mapStatusLayer')}: ${sourceId}` +
       (bounds ? ` · bounds [${bounds.map((n) => n.toFixed(2)).join(', ')}]` : '') +
-      ' · без WebGL';
+      ` · ${t('mapStatusNoWebgl')}`;
   } catch (e) {
     status.value = e instanceof Error ? e.message : String(e);
   }
@@ -112,7 +115,14 @@ onBeforeUnmount(() => {
   min-height: 320px;
   width: 100%;
 }
+@media (max-width: 599px), (max-height: 499px) and (max-width: 899px) {
+  .map-host {
+    min-height: 0;
+  }
+}
 .map-status {
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--femsq-border);
+  background: var(--femsq-bg-surface);
+  color: var(--femsq-text);
 }
 </style>

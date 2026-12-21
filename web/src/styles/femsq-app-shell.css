@@ -1,0 +1,207 @@
+/**
+ * Оболочка femaps: фон, header, Quasar overrides.
+ * Палитра — токены FEMSQ (femsq-theme-tokens.css).
+ */
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  background: var(--femsq-bg-page);
+  color: var(--femsq-text);
+  font-size: var(--femsq-content-body-size);
+}
+
+.femsq-app-header {
+  background: var(--femsq-bg-surface) !important;
+  color: var(--femsq-text) !important;
+  box-shadow: none;
+}
+
+.femsq-app-header.q-header--bordered {
+  border-color: var(--femsq-border) !important;
+}
+
+.femsq-app-header .text-grey-7,
+.femsq-text-muted {
+  color: var(--femsq-text-muted) !important;
+}
+
+.femsq-top-bar {
+  min-height: 40px;
+}
+
+.femsq-phone-tabs {
+  min-height: 40px;
+  border-top: 1px solid var(--femsq-border);
+}
+
+.femsq-phone-tabs .q-tab {
+  min-height: 40px;
+  padding: 0 8px;
+}
+
+html[data-femsq-theme='kimbie-dark'] .q-btn.bg-primary,
+html[data-femsq-theme='kimbie-dark'] .q-btn--unelevated.bg-primary,
+html[data-femsq-theme='kimbie-dark'] .q-btn--standard.bg-primary {
+  background: var(--femsq-primary) !important;
+}
+
+html[data-femsq-theme='kimbie-dark'] .q-btn.text-primary,
+html[data-femsq-theme='kimbie-dark'] .q-btn--flat.text-primary {
+  color: var(--femsq-primary) !important;
+}
+
+html[data-femsq-theme='vs-light'] .q-btn.bg-primary,
+html[data-femsq-theme='vs-light'] .q-btn--unelevated.bg-primary {
+  background: var(--femsq-primary) !important;
+}
+
+html[data-femsq-theme='vs-light'] .q-btn.text-primary,
+html[data-femsq-theme='vs-light'] .q-btn--flat.text-primary {
+  color: var(--femsq-primary) !important;
+}
+
+.q-page {
+  background: var(--femsq-bg-page);
+  color: var(--femsq-text);
+  font-size: var(--femsq-content-body-size);
+}
+
+.femsq-page-title {
+  font-size: var(--femsq-content-title-size);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--femsq-text);
+}
+
+.femsq-page-subtitle {
+  font-size: var(--femsq-content-caption-size);
+  line-height: 1.35;
+  color: var(--femsq-text-muted);
+}
+
+.q-card {
+  background: var(--femsq-bg-surface);
+  color: var(--femsq-text);
+}
+
+.q-field--outlined .q-field__control:before {
+  border-color: var(--femsq-border);
+}
+
+.q-tab-panel,
+.q-tabs {
+  background: transparent;
+  color: var(--femsq-text);
+}
+
+.q-tab--active {
+  color: var(--femsq-primary) !important;
+}
+
+.text-grey-7,
+.text-grey-6,
+.text-grey-5,
+.q-tab--inactive {
+  color: var(--femsq-text-muted) !important;
+}
+
+.bg-white {
+  background: var(--femsq-bg-surface) !important;
+  color: var(--femsq-text) !important;
+}
+
+.q-separator,
+.q-splitter__separator {
+  background: var(--femsq-border) !important;
+}
+
+.q-splitter--horizontal > .q-splitter__separator {
+  height: 6px;
+}
+
+.q-splitter--vertical > .q-splitter__separator {
+  width: 6px;
+}
+
+.q-field__label {
+  color: var(--femsq-text-muted);
+  font-size: var(--femsq-content-body-size);
+}
+
+.q-field__native,
+.q-field__input,
+.q-field__prefix,
+.q-field__suffix {
+  color: var(--femsq-text);
+  font-size: var(--femsq-content-body-size);
+}
+
+.q-table {
+  background: var(--femsq-bg-surface);
+  color: var(--femsq-text);
+  font-size: var(--femsq-content-body-size);
+}
+
+.q-table thead th {
+  background: var(--femsq-bg-elevated);
+  color: var(--femsq-text);
+}
+
+.q-table thead tr,
+.q-table tbody td,
+.q-table__bottom {
+  border-color: var(--femsq-border);
+}
+
+.q-table tbody td,
+.q-table--dense .q-table tbody td {
+  font-size: var(--femsq-content-body-size) !important;
+}
+
+.q-table thead th,
+.q-table--dense .q-table thead th,
+.q-table__bottom {
+  font-size: var(--femsq-content-caption-size);
+}
+
+.q-table tbody tr:hover td {
+  background: var(--femsq-item-hover-bg);
+}
+
+.q-table__card,
+.q-menu,
+.q-dialog .q-card {
+  background: var(--femsq-bg-surface);
+  color: var(--femsq-text);
+}
+
+.q-banner.bg-negative {
+  background: var(--femsq-banner-error-bg) !important;
+  color: var(--femsq-banner-error-text) !important;
+}
+
+.q-page .q-btn,
+.q-dialog .q-btn {
+  font-size: var(--femsq-content-body-size);
+}
+
+.q-tab__label {
+  font-size: var(--femsq-content-body-size);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.page-fill {
+  height: 100%;
+  min-height: 0;
+}
+
+@media (max-width: 599px), (max-height: 499px) and (max-width: 899px) {
+  .femsq-top-bar .q-btn,
+  .femsq-phone-tabs .q-tab {
+    min-height: 40px;
+  }
+}
