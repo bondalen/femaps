@@ -28,6 +28,7 @@
         @back="phoneCardOpen = false"
         @update:card-split="cardSplit = $event"
         @update:expanded-keys="expandedKeys = $event"
+        @open-org="openOrg"
       />
     </div>
 
@@ -65,6 +66,7 @@
           :card-split="cardSplit"
           @update:card-split="cardSplit = $event"
           @update:expanded-keys="expandedKeys = $event"
+          @open-org="openOrg"
         />
       </template>
     </q-splitter>
@@ -205,11 +207,15 @@ async function loadNames(orgId: number): Promise<void> {
   }
 }
 
-function onSearchRowClick(_evt: Event, row: OrgNameSearchRow): void {
-  selectedOrgId.value = row.org_id;
-  selectedCode.value = row.org_code;
+function openOrg(id: number, code: string): void {
+  selectedOrgId.value = id;
+  selectedCode.value = code;
   if (phoneLayout.value) phoneCardOpen.value = true;
-  void loadNames(row.org_id);
+  void loadNames(id);
+}
+
+function onSearchRowClick(_evt: Event, row: OrgNameSearchRow): void {
+  openOrg(row.org_id, row.org_code);
 }
 
 watch(phoneLayout, (phone) => {
@@ -225,6 +231,7 @@ watch(phoneLayout, (phone) => {
 
 <style scoped>
 .org-real-page {
+  min-width: 0;
   min-height: 0;
 }
 </style>
