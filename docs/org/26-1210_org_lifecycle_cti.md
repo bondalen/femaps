@@ -1,8 +1,8 @@
 # ER: жизненный цикл `org` — CTI real/temp + typed create/end
 
 **Статус:** **canon** · DDL applied на `maps_db` 2026-12-10 (`024`–`027`) · VERIFY seed OK  
-**Последнее обновление:** 2026-12-11 (§1.1 инварианты Sax_Peus)  
-**Решение:** [ADR 002](../project/decisions/002-org-cti-real-temp.md)  
+**Последнее обновление:** 2026-12-23 (§2.1 даты открытия и закрытия, ADR 005)  
+**Решение:** [ADR 002](../project/decisions/002-org-cti-real-temp.md) · даты [ADR 005](../project/decisions/005-org-close-date-last-day.md)  
 **План:** [chat-plan-26-1210-org-structure.md](../development/notes/chats/chat-plan/chat-plan-26-1210-org-structure.md) · задача `0006` · ★1.4  
 **Диаграмма:** [org-lifecycle-cti.mmd](org-lifecycle-cti.mmd)  
 **Миграция:** [note-26-1210-org-cti-migration.md](../development/notes/chats/chat-plan/notes/note-26-1210-org-cti-migration.md)  
@@ -69,6 +69,28 @@
 Даты temp хранятся **только** в строке create (на `org_temp` колонок дат нет).
 
 **Convert** = тот же `org.id` (как итерация 0); на гос. прецедентах коды 2.1* часто не ставим (`japan` — имена).
+
+### 2.1. Даты открытия и закрытия (ADR 005)
+
+Квант — календарный день. Время суток не храним.
+
+| Дата | Смысл |
+|------|--------|
+| Открытие (`event_date` create, `date_spun`, `frm_date`) | Первый день жизни |
+| Закрытие (`event_date` end, `date_absorbed`, `trm_date`) | Последний день жизни |
+| Если есть новое | Закрытие старого = крайний день, когда нового ещё нет |
+
+Смена среди дня D: старое закрыто в D − 1, новое открыто в D.
+
+Лицо существует на дату D:
+
+```text
+frm_date <= D AND (trm_date IS NULL OR trm_date >= D)
+```
+
+Имена: то же зерно — [26-1203](26-1203_org_names.md) §3.4. Машинный half-open допустим: исключительный конец = дата закрытия + 1 день.
+
+Текущие VIEW имён и часть seed ещё читают `trm_date` как исключительный конец. Выравнивание — отдельный шаг после ADR 005.
 
 ---
 

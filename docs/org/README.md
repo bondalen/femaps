@@ -19,6 +19,7 @@
 | [glossary.md](glossary.md) | Термины (имена + §G ЖЦ + §H структура) |
 | [ADR 002 CTI A](../project/decisions/002-org-cti-real-temp.md) | Решение: real/temp + create/end |
 | [ADR 003 structure](../project/decisions/003-org-structure-party-position.md) | Каркас party/condo/position · applied `028`–`031` |
+| [ADR 005 close date](../project/decisions/005-org-close-date-last-day.md) | Дата закрытия = последний день жизни; если есть новое — крайний день без нового |
 | [26-1210_org_lifecycle_cti.md](26-1210_org_lifecycle_cti.md) | **Канон ЖЦ** CTI · [org-lifecycle-cti.mmd](org-lifecycle-cti.mmd) |
 | [26-1215_org_structure.md](26-1215_org_structure.md) | **Канон структуры** · [org-structure.mmd](org-structure.mmd) |
 | [26-1102_presentation_sketch.md](26-1102_presentation_sketch.md) | Эскиз UI de/en/ru v0: имена, туннели |
@@ -57,6 +58,7 @@
 | `032` | **Таксономия** composition/management type (+ labels) |
 | `033` | **Слои** de_jure/de_facto + периоды (EXCLUDE) |
 | `034` | Seed brandenburg⊂germany |
+| `037` | Seed saxony (separ ← saxon_east, имена, конец 1952) |
 
 ### Планы / примеры / сырьё
 
@@ -66,7 +68,7 @@
 | [chat-plan-26-1216-web-ui](../development/notes/chats/chat-plan/chat-plan-26-1216-web-ui.md) | Веб-UI / ontoline (читает `org`, не канон DDL) · `0007` |
 | [chat-plan-26-1124](../development/notes/chats/chat-plan/chat-plan-26-1124-org-lifecycle.md) | План ЖЦ итерации 0 · `0002` |
 | [chat-plan-26-1029](../development/notes/chats/chat-plan/chat-plan-26-1029-states-orgs.md) | План name_form · `0003` |
-| [examples/](../examples/README.md) | Кураторские прецеденты (Sweden → `023`) |
+| [examples/](../examples/README.md) | Кураторские прецеденты (Sweden → `023`, Sachsen → `037`) |
 | [archive/chats/](../archive/chats/README.md) | Сырьё |
 
 **БД:** PostgreSQL / PostGIS `maps_db`, schema **`org`**.
@@ -124,3 +126,4 @@ org_rel (legacy parallel)
 | `org_rel` / `part_of` v0 | ✅ `015` · **legacy** parallel [1126](26-1126_org_rel.md) |
 | Имена + matrix | ✅ `018`–`022` · [26-1203](26-1203_org_names.md) |
 | Seed Sweden (org+имена+уния) | ✅ `023` + `029` + [Sweden.md](../examples/Sweden.md) |
+| Seed Saxony (лицо+имена, без part_of / 1815) | ✅ `037` + [Sachsen_26-1223.md](../examples/Sachsen_26-1223.md) |

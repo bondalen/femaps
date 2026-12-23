@@ -110,6 +110,8 @@ effective_to = COALESCE( LEAST(chain_to, valid_to), parent_cap )
 
 Событие в календарный день D → `valid_from = D` у нового облика; последний день прежнего = **D − 1** (inclusive) = **D** (exclusive). Время суток на `DATE` не моделируем.
 
+Дата закрытия лица — тот же последний день жизни: [ADR 005](../project/decisions/005-org-close-date-last-day.md) · [26-1210](26-1210_org_lifecycle_cti.md) §2.1. Пока VIEW кладёт в `effective_to` сам `org.trm_date`, exclusive-конец совпадает с хранимой датой закрытия только до выравнивания потребителей.
+
 ---
 
 ## 4. Принципы

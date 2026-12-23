@@ -35,12 +35,14 @@
 | 034 | `034_org_brandenburg_germany_composition.sql` | brandenburg⊂germany unit | ★3.4 |
 | 035 | `035_maps_ro_role.sql` | RO-роль `maps_ro` для PostgREST | `0007` ★3.3.1 |
 | 036 | `036_org_real_name_search.sql` | VIEW поиска имён `org_real` для UI | `0007` ★4.6 / 3.3.2 |
+| 037 | `037_org_saxony_seed.sql` | Seed `saxony`: separ ← `saxon_east`, имена, конец 1952 | [Sachsen](../../../examples/Sachsen_26-1223.md) |
 
 Порядок: возрастание номеров; не применять `018+` без `013`/`015` по зависимостям плана.  
 `024`–`027` требуют `013`+seed; **не** DROP `org_reor_*` в этих пакетах (P6 позже).  
 `028`–`034` — структура / taxonomy / seed composition.  
 `035` — доступ API (не канон модели).  
-`036` — витрина поиска UI (обёртка над matrix + real без имён; не канон).
+`036` — витрина поиска UI (обёртка над matrix + real без имён; не канон).  
+`037` — seed лица (не канон модели); applied `maps_db` 2026-12-23. Пока жив `ct_org_reor_sync`, пакет пишет и зеркало `org_reor_separ`.
 
 ## maps (railways / пилот)
 
