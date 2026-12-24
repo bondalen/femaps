@@ -4,7 +4,7 @@
 |------|------|
 | `setup-dbhub.sh` | Установка локального `@bytebase/dbhub` в `.cursor/dbhub` |
 | `setup-cursor-mcp.sh` | Профиль MCP maps/fisheye → `.cursor/mcp.json` (gitignore) |
-| [`sql/org/`](sql/org/) | DDL/seed schema `org` (`010`–`027`) |
+| [`sql/org/`](sql/org/) | DDL/seed schema `org` (`010`–`052`) |
 | [`sql/maps/`](sql/maps/) | railways / archaeotrace (`001`–`004`) |
 | [`pilot/`](pilot/) | Пилоты цветовой маски / HSV / check rasters |
 

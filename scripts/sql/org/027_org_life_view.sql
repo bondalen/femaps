@@ -1,6 +1,7 @@
 -- 027_org_life_view.sql
 -- P4: витрина жизни лица из CTI create/end (параллельно колонкам org.frm/trm).
 -- Потребители имён/rel пока читают физические колонки (P7 позже).
+-- Конец divis: stored 2.6.1 / 2.8.1 (мать пакета) сохраняются, иначе 2.3.0.
 
 BEGIN;
 
@@ -51,7 +52,7 @@ SELECT
         WHEN ec.org_id IS NOT NULL THEN '2.1.0'
         WHEN em.org_id IS NOT NULL THEN '2.2.0'
         WHEN ed.org_id IS NOT NULL THEN
-            CASE WHEN o.trm_method = '2.6.1' THEN '2.6.1' ELSE '2.3.0' END
+            CASE WHEN o.trm_method IN ('2.6.1', '2.8.1') THEN o.trm_method ELSE '2.3.0' END
         WHEN ea.org_id IS NOT NULL THEN '2.5.0'
         WHEN cda.org_id IS NOT NULL AND cda.date_absorbed IS NOT NULL THEN '2.6.2'
         WHEN csa.org_id IS NOT NULL AND csa.date_absorbed IS NOT NULL THEN '2.7.0'

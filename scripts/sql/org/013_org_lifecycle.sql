@@ -241,8 +241,12 @@ BEGIN
 
     IF v_frm = '2.2' AND NOT EXISTS (
         SELECT 1 FROM org.org_reor_merge WHERE merged_id = p_id
+    ) AND NOT EXISTS (
+        SELECT 1 FROM org.org_reor_divis_merg WHERE merged_id = p_id
+    ) AND NOT EXISTS (
+        SELECT 1 FROM org.org_reor_separ_merg WHERE merged_id = p_id
     ) THEN
-        RAISE EXCEPTION 'org.id=% frm_method=2.2 requires org_reor_merge as merged', p_id;
+        RAISE EXCEPTION 'org.id=% frm_method=2.2 requires merge sources or *_merg packet', p_id;
     END IF;
     IF v_frm = '2.3' AND NOT EXISTS (
         SELECT 1 FROM org.org_reor_divis WHERE divided_id = p_id
@@ -475,12 +479,12 @@ CREATE CONSTRAINT TRIGGER ct_reor_separ_merg_sync
     EXECUTE FUNCTION org.trg_assert_reor_touch();
 
 -- ---------------------------------------------------------------------------
--- Seed: Германия + Австрия + присоединение 1938-03-13
+-- Seed: Германия + Австрия + присоединение; акт 1938-03-13, закрытие 1938-03-12 (ADR 005, пакет 040)
 -- ---------------------------------------------------------------------------
 INSERT INTO org.org (code, note, frm_method, frm_date, trm_method, trm_date)
 VALUES
     ('germany', 'Германия (рабочий id линии DE)', '1.0', DATE '1871-01-18', NULL, NULL),
-    ('austria', 'Австрия; прекращение присоединением к Германии', '1.0', DATE '1918-11-12', '2.5.0', DATE '1938-03-13')
+    ('austria', 'Австрия; прекращение присоединением к Германии. Акт 13.03.1938; дата закрытия 12.03.1938 (последний день жизни, ADR 005).', '1.0', DATE '1918-11-12', '2.5.0', DATE '1938-03-12')
 ON CONFLICT (code) DO NOTHING;
 
 INSERT INTO org.org_reor_acqui (acquired_id, acquiring_id)

@@ -1,7 +1,7 @@
 # ER: жизненный цикл `org` — CTI real/temp + typed create/end
 
 **Статус:** **canon** · DDL applied на `maps_db` 2026-12-10 (`024`–`027`) · VERIFY seed OK  
-**Последнее обновление:** 2026-12-23 (§2.1 даты открытия и закрытия, ADR 005)  
+**Последнее обновление:** 2026-12-24 (§2.1: stored `trm` seed `040`; конец `divis` матери пакета `2.8.1`)  
 **Решение:** [ADR 002](../project/decisions/002-org-cti-real-temp.md) · даты [ADR 005](../project/decisions/005-org-close-date-last-day.md)  
 **План:** [chat-plan-26-1210-org-structure.md](../development/notes/chats/chat-plan/chat-plan-26-1210-org-structure.md) · задача `0006` · ★1.4  
 **Диаграмма:** [org-lifecycle-cti.mmd](org-lifecycle-cti.mmd)  
@@ -62,7 +62,7 @@
 | `simple` | `0.0.0` | `org_end_simple` |
 | `convert` | `2.1.0` | `org_end_convert` |
 | `merge` | `2.2.0` | `org_end_merge` |
-| `divis` | `2.3.0` или `2.6.1` (мать пакета) | `org_end_divis` |
+| `divis` | `2.3.0` или `2.6.1` / `2.8.1` (мать пакета) | `org_end_divis` |
 | `acqui` | `2.5.0` | `org_end_acqui` |
 
 Закрытие **temp:** `date_absorbed` (+ зеркало `trm` на `org` триггером `026`); отдельных `org_end_*` для temp нет.  
@@ -90,7 +90,7 @@ frm_date <= D AND (trm_date IS NULL OR trm_date >= D)
 
 Имена: то же зерно — [26-1203](26-1203_org_names.md) §3.4. Машинный half-open допустим: исключительный конец = дата закрытия + 1 день.
 
-Текущие VIEW имён и часть seed ещё читают `trm_date` как исключительный конец. Выравнивание — отдельный шаг после ADR 005.
+VIEW имён с `038` читают `trm_date` как последний день жизни. Derived `eff_to` состава/`org_rel` при пустом `valid_to` — тот же последний день. Stored `trm` seed записаны `040` 2026-12-24 ([note](../development/notes/chats/chat-plan/notes/note-26-1224-trm-seed-review.md)).
 
 ---
 
@@ -102,6 +102,7 @@ frm_date <= D AND (trm_date IS NULL OR trm_date >= D)
 | [`025_org_cti_backfill.sql`](../../scripts/sql/org/025_org_cti_backfill.sql) | перенос seed из frm/trm + Reor* |
 | [`026_org_cti_integrity.sql`](../../scripts/sql/org/026_org_cti_integrity.sql) | sync create/end → `org.frm/trm` |
 | [`027_org_life_view.sql`](../../scripts/sql/org/027_org_life_view.sql) | VIEW `org.org_life` |
+| [`040_org_close_date_last_day_seed.sql`](../../scripts/sql/org/040_org_close_date_last_day_seed.sql) | stored даты закрытия seed = последний день (ADR 005) |
 
 Базовые справочники и seed лиц: `013`–`017`, `022`–`023` (без отмены).
 

@@ -59,6 +59,21 @@
 | `033` | **Слои** de_jure/de_facto + периоды (EXCLUDE) |
 | `034` | Seed brandenburg⊂germany |
 | `037` | Seed saxony (separ ← saxon_east, имена, конец 1952) |
+| `038` | Имена: inclusive дата закрытия (ADR 005) |
+| `039` | Комментарии: derived `eff_to` = последний день |
+| `040` | Seed: дата закрытия = последний день жизни |
+| `041` | Корень `admin_unit`; полки `province` и `bezirk` |
+| `042` | Seed `brandenburg_province` 1815–1952 |
+| `043` | Раздел 1952: округа Саксонии; Котбус сначала как доля провинции |
+| `044` | Пакет `separ_acqu` Саксония → Котбус 1952-07-24 (снят `045`) |
+| `045` | Котбус 1952: `create_merge`; пакеты `divis_merg` от Саксонии и провинции |
+| `046` | Округа Потсдам и Франкфурт-на-Одере ← провинция Бранденбург |
+| `047` | Полки `regierungsbezirk` / `direktionsbezirk` как разновидности `bezirk` |
+| `048` | Имена саксонских округов: Chemnitz 1990, Regierungsbezirk 1991, Direktionsbezirk 2008 |
+| `049` | Полка `landesdirektion` ⊂ `admin_unit` (снята `052`) |
+| `050` | Слияние саксонских округов в Landesdirektion Sachsen 2012 (снят `051`) |
+| `051` | Простое закрытие саксонских округов 2012-02-29 |
+| `052` | Снятие полки `landesdirektion` |
 
 ### Планы / примеры / сырьё
 
@@ -127,3 +142,14 @@ org_rel (legacy parallel)
 | Имена + matrix | ✅ `018`–`022` · [26-1203](26-1203_org_names.md) |
 | Seed Sweden (org+имена+уния) | ✅ `023` + `029` + [Sweden.md](../examples/Sweden.md) |
 | Seed Saxony (лицо+имена, без part_of / 1815) | ✅ `037` + [Sachsen_26-1223.md](../examples/Sachsen_26-1223.md) |
+| Имена: inclusive дата закрытия | ✅ `038` · [ADR 005](../project/decisions/005-org-close-date-last-day.md) |
+| Seed: дата закрытия = последний день | ✅ `040` · [ADR 005](../project/decisions/005-org-close-date-last-day.md) |
+| Корень `admin_unit`; полки `province` / `bezirk` | ✅ `041` · [title tree](26-1127_name_form_title_tree.md) |
+| Seed `brandenburg_province` 1815–1952 (без `part_of` / округов) | ✅ `042` + [Sachsen_26-1223.md](../examples/Sachsen_26-1223.md) |
+| Раздел 1952: округа Дрезден / Лейпциг / Хемниц | ✅ `043` |
+| Котбус 1952: `create_merge` + пакеты `divis_merg` | ✅ `045` · 1952-07-24 / 25 (`044` `separ_acqu` снят) |
+| Округа Потсдам и Франкфурт ← провинция | ✅ `046` · 1952-07-25 |
+| Разновидности округа: Regierungsbezirk / Direktionsbezirk | ✅ `047` · [title tree](26-1127_name_form_title_tree.md) |
+| Имена саксонских округов 1990–2008 | ✅ `048` |
+| Простое закрытие саксонских округов 2012 | ✅ `051` · 2012-02-29 (`050` снят) |
+| Полка `landesdirektion` снята | ✅ `052` · [title tree](26-1127_name_form_title_tree.md) |

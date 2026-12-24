@@ -259,7 +259,7 @@ DELETE/UPDATE ребра не должен оставлять method на лиц
 
 | факт | где |
 |------|-----|
-| AT: `trm_method = 2.5.0`, `trm_date = 1938-03-13` | `org.org` (`code=austria`) |
+| AT: `trm_method = 2.5.0`, `trm_date = 1938-03-12` | `org.org` (`code=austria`) |
 | DE живёт, `frm_method = 1.0`, `frm_date = 1871-01-18` | `org.org` (`code=germany`) |
 | ребро acquired = AT → acquiring = DE | `org_reor_acqui` |
 
@@ -281,8 +281,8 @@ Seed AT/DE/JP — в [`013_org_lifecycle.sql`](../../scripts/sql/org/013_org_lif
 
 | code | frm | frm_date (гр. A) | trm | trm_date (гр. A) | Reor |
 |------|-----|------------------|-----|------------------|------|
-| `kiev` | `1.0` | `0862-09-08` | `2.5.0` | `1793-04-24` | Acqui → `moscow` (**упрощение**) |
-| `vladimir` | `2.4` | `0988-07-01` | `2.5.0` | `1389-05-19` | Separ из `kiev`; Acqui → `moscow` |
+| `kiev` | `1.0` | `0862-09-08` | `2.5.0` | `1793-04-23` | Acqui → `moscow` (**упрощение**) |
+| `vladimir` | `2.4` | `0988-07-01` | `2.5.0` | `1389-05-18` | Separ из `kiev`; Acqui → `moscow` |
 | `moscow` | `2.4` | `1263-11-14` | null | null | Separ из `vladimir`; acquiring |
 
 Закрытие `kiev`: исторически divis+acqu (поветы → КН и ИзГ); на этапе 0 сведено к **одному Absorb→`moscow`** с пометкой в `note` (cutoff, без ЖЦ принимающих).  
@@ -294,9 +294,9 @@ Seed AT/DE/JP — в [`013_org_lifecycle.sql`](../../scripts/sql/org/013_org_lif
 
 | code | frm | frm_date | trm | trm_date | Reor / rel |
 |------|-----|----------|-----|----------|------------|
-| `saxon_east` | `1.0` | `0929-07-01` | `2.5.0` | `1816-04-30` | Acqui → `brandenburg` |
-| `brandenburg` | `2.4` | `0965-05-20` | `0.0.0` | `1947-02-25` | Separ из `saxon_east` |
-| `prussia_duchy` | `1.0` | `1226-03-26` | `2.6.1` | `1945-08-02` | DivisAcqu → mid → `ussr`; `part_of` ⊂ `brandenburg` с 1701-01-18 |
+| `saxon_east` | `1.0` | `0929-07-01` | `2.5.0` | `1816-04-29` | Acqui → `brandenburg` |
+| `brandenburg` | `2.4` | `0965-05-20` | `0.0.0` | `1947-02-24` | Separ из `saxon_east` |
+| `prussia_duchy` | `1.0` | `1226-03-26` | `2.6.1` | `1945-08-01` | DivisAcqu → mid → `ussr`; `part_of` ⊂ `brandenburg` с 1701-01-18 |
 | `east_prussia_ussr` | `2.6` | `1945-08-02` | `2.6.2` | `1945-08-02` | промежуточный DivisAcqu |
 
 `frm` Восточной марки = середина ~929 (Legatio Зигфрида, тот же аппарат). Кенигсберг после 1701 — провинция (rel), не Absorb. Польская доля раздела — позже.  
@@ -323,7 +323,7 @@ SQL: [`017_org_brandenburg_line.sql`](../../scripts/sql/org/017_org_brandenburg_
 | Имена таблиц | лицо `org`; спутники `org_*` |
 | Seed `1.з` / `2.г` | **нет** в итерации 0 |
 | `org_type` / имена под id | **после** DDL ЖЦ+Reor (0.5+) |
-| AT→DE | seed `1938-03-13`; codes `austria` / `germany` |
+| AT→DE | seed закрытие `1938-03-12` (`040`); codes `austria` / `germany` |
 | Japan | seed `0660-02-11 BC`, `frm=1.0`; convert без Trans |
 | Календарь | вариант **A** (§4.2): DATE = григориан; пересчёт при вводе |
 | Горизонт / Separ | ствол `frm=1.0` обрезает регресс предков; Separ — точечно |

@@ -5,7 +5,7 @@
 -- Календарь A (григориан пролептический). После 013–016. Идемпотентность: ON CONFLICT / NOT EXISTS.
 --
 -- Решения (2026-11-26):
---   code ствола = brandenburg; part_of с 1701-01-18; конец герцогства = DivisAcqu→ussr 1945-08-02;
+--   code ствола = brandenburg; part_of с 1701-01-18; конец герцогства = DivisAcqu→ussr, закрытие 1945-08-01, пакет 1945-08-02;
 --   saxon_east.frm = 0929-07-01 (Legatio Зигфрида, середина самого раннего года).
 
 BEGIN;
@@ -19,7 +19,7 @@ VALUES (
     'Саксонская Восточная марка (Marca Geronis) → Марка Лаузиц / Нижняя Лужица. '
         || 'Учётный frm = 01.07.0929 (середина ~929 — Legatio Зигфрида, Мерзебург; тот же аппарат). '
         || '937 Геро, 965 Separ Северной марки (мать жива), 1367 Богемия, 1635 Саксония — convert/part_of, не новый id. '
-        || 'trm Absorb→brandenburg 30.04.1816 (роспуск Oberamtsregierung в Люббене). '
+        || 'Absorb→brandenburg: роспуск Oberamtsregierung 30.04.1816; закрытие 29.04.1816 (ADR 005). '
         || 'Источник: docs/26-1126_google_org_chat.md',
     '1.0',
     DATE '0929-07-01',
@@ -36,7 +36,7 @@ VALUES (
     'brandenburg',
     'Северная марка → Марка/Курфюршество Бранденбург → Королевство/Freistaat Пруссия (берлинское ядро). '
         || 'frm=2.4 Separ из saxon_east 20.05.0965. 1157/1356/1701/1918 — convert (тот же id); бренд «Пруссия» с 1701. '
-        || 'trm 0.0.0 25.02.1947 (Kontrollratsgesetz Nr. 46), без правопреемника. '
+        || 'Kontrollratsgesetz Nr. 46 от 25.02.1947; закрытие 24.02.1947 (ADR 005), без правопреемника. '
         || 'Поглощает суверенитет Кенигсберга в холдинг (part_of), не Acqui аппарата.',
     '2.4',
     DATE '0965-05-20',
@@ -57,16 +57,16 @@ WHERE s.code = 'saxon_east' AND b.code = 'brandenburg'
 
 UPDATE org.org o
 SET trm_method = '0.0.0',
-    trm_date   = DATE '1947-02-25'
+    trm_date   = DATE '1947-02-24'
 WHERE o.code = 'brandenburg'
   AND o.trm_method IS NULL;
 
 -- ---------------------------------------------------------------------------
--- 3. Закрытие saxon_east — Absorb → brandenburg, 30.04.1816
+-- 3. Закрытие saxon_east — Absorb → brandenburg; акт 30.04.1816, закрытие 29.04.1816
 -- ---------------------------------------------------------------------------
 UPDATE org.org o
 SET trm_method = '2.5.0',
-    trm_date   = DATE '1816-04-30',
+    trm_date   = DATE '1816-04-29',
     note       = coalesce(o.note, '')
 WHERE o.code = 'saxon_east'
   AND o.trm_method IS NULL;
@@ -89,7 +89,7 @@ VALUES (
     'Прусское ландмейстерство / Орденштаат → Герцогство Пруссия → провинция Пруссия/Восточная Пруссия (Кенигсберг). '
         || 'frm=1.0 26.03.1226 (Золотая булла Римини). 1525 секуляризация, провинциальный статус — convert. '
         || '1618 личная уния с Берлином; с 18.01.1701 part_of brandenburg (понижение, не Acqui). '
-        || 'trm DivisAcqu (север→СССР) 02.08.1945; польская доля — позже.',
+        || 'Потсдам 02.08.1945; закрытие 01.08.1945 (ADR 005); пакет с 02.08.1945. Польская доля — позже.',
     '1.0',
     DATE '1226-03-26',
     NULL,
@@ -104,7 +104,7 @@ INSERT INTO org.org (code, note, frm_method, frm_date, trm_method, trm_date)
 VALUES (
     'east_prussia_ussr',
     'Промежуточное лицо: северная доля Восточной Пруссии при разделении с присоединением к СССР. '
-        || 'frm=2.6 / trm=2.6.2, дата 02.08.1945 (Потсдам). Acquiring = ussr. '
+        || 'frm=2.6 / trm=2.6.2, жизнь 02.08.1945 (Потсдам; мать закрыта 01.08.1945). Acquiring = ussr. '
         || 'Южная доля → Польша — отдельный divided_acqu позже.',
     '2.6',
     DATE '1945-08-02',
@@ -115,7 +115,7 @@ ON CONFLICT (code) DO NOTHING;
 
 UPDATE org.org o
 SET trm_method = '2.6.1',
-    trm_date   = DATE '1945-08-02'
+    trm_date   = DATE '1945-08-01'
 WHERE o.code = 'prussia_duchy'
   AND o.trm_method IS NULL;
 

@@ -2,7 +2,7 @@
 -- СССР как отдельный id; moscow ⊂ ussr (part_of); даты связи NULL → effective из ЖЦ.
 -- Календарь A. После 013–015.
 --
--- ussr: frm 1922-12-30, trm 1991-12-26 (0.0.0 — роспуск без правопреемника-Reor).
+-- ussr: frm 1922-12-30, акт роспуска 1991-12-26, закрытие 1991-12-25 (ADR 005).
 -- Связь: valid_from/to NULL → eff_from=max(frm), eff_to=ussr.trm.
 
 BEGIN;
@@ -11,12 +11,13 @@ INSERT INTO org.org (code, note, frm_method, frm_date, trm_method, trm_date)
 VALUES (
     'ussr',
     'Союз ССР — отдельное лицо (надстройка), не convert ствола moscow/РСФСР/РФ. '
-        || 'frm = договор 30.12.1922; trm = 26.12.1991 (роспуск). '
+        || 'frm = договор 30.12.1922; декларация о роспуске 26.12.1991; '
+        || 'дата закрытия 25.12.1991 (последний день жизни, ADR 005). '
         || 'Членство России: org_rel part_of moscow⊂ussr (даты на ребре NULL).',
     '1.0',
     DATE '1922-12-30',
     '0.0.0',
-    DATE '1991-12-26'
+    DATE '1991-12-25'
 )
 ON CONFLICT (code) DO NOTHING;
 

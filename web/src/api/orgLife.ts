@@ -396,17 +396,16 @@ export async function fetchOrgLifeTimeline(orgId: number): Promise<OrgLifeTimeli
       const ownPacks = packs.filter((pack) => pack.donorRole === 'divided' && pack.donorId === orgId);
       if (ownPacks.length || life.trm_method === '2.6.1' || life.trm_method === '2.8.1') {
         nodeKind = 'end_divis_pack';
-        for (const pack of ownPacks) {
-          const packChild = packNode(pack, refs, `end-pack-${pack.tempId}`);
-          if (packChild) {
-            children.push(packChild);
-            attachedPackIds.add(pack.tempId);
-          }
-        }
-      } else {
-        for (const row of divisChildren) {
-          const child = partyNode(`end-div-${row.org_id}`, 'role_share', refs.get(Number(row.org_id)));
-          if (child) children.push(child);
+      }
+      for (const row of divisChildren) {
+        const child = partyNode(`end-div-${row.org_id}`, 'role_share', refs.get(Number(row.org_id)));
+        if (child) children.push(child);
+      }
+      for (const pack of ownPacks) {
+        const packChild = packNode(pack, refs, `end-pack-${pack.tempId}`);
+        if (packChild) {
+          children.push(packChild);
+          attachedPackIds.add(pack.tempId);
         }
       }
     }

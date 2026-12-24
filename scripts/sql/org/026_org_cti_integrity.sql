@@ -84,8 +84,11 @@ BEGIN
         WHEN 'org_end_convert' THEN v_trm := '2.1.0';
         WHEN 'org_end_merge' THEN v_trm := '2.2.0';
         WHEN 'org_end_divis' THEN
-            -- 2.3.0 обычное; 2.6.1 оставляем если уже было (мать divis_acqu)
-            SELECT CASE WHEN o.trm_method = '2.6.1' THEN '2.6.1' ELSE '2.3.0' END
+            -- 2.3.0 обычное. 2.6.1 / 2.8.1 оставляем, если уже стояли (мать пакета)
+            SELECT CASE
+                WHEN o.trm_method IN ('2.6.1', '2.8.1') THEN o.trm_method
+                ELSE '2.3.0'
+            END
             INTO v_trm
             FROM org.org o WHERE o.id = NEW.org_id;
             IF v_trm IS NULL THEN v_trm := '2.3.0'; END IF;

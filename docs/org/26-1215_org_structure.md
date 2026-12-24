@@ -1,7 +1,7 @@
 # ER: оргструктура — party / position / composition / management
 
 **Статус:** **canon** · DDL applied на `maps_db` 2026-12-15…16 (`028`–`034`) · VERIFY seed OK  
-**Последнее обновление:** 2026-12-16 (блок 3: ★3.3–3.5 · `034`)  
+**Последнее обновление:** 2026-12-24 (derived `eff_to` состава = последний день; seed `040`)  
 **Решение:** [ADR 003](../project/decisions/003-org-structure-party-position.md)  
 **План:** [chat-plan-26-1210-org-structure.md](../development/notes/chats/chat-plan/chat-plan-26-1210-org-structure.md) · задача `0006` · блок 3 ✅  
 **Диаграмма:** [org-structure.mmd](org-structure.mmd)  
@@ -69,6 +69,9 @@ staff_func
 
 Параллельно de_jure + de_facto на тех же датах — **допустимо**. Пересечение двух de_jure — **нет**.
 
+Хранимый `valid_to` на ребре — машинный half-open `[valid_from, valid_to)` для EXCLUDE.  
+Derived `eff_to` в `org_rel_composition_effective`: если `valid_to` NULL — `least(trm)` участников = **последний день** жизни ([ADR 005](../project/decisions/005-org-close-date-last-day.md)). UI состава читает `eff_to` inclusive. Явных `valid_to` в текущем seed нет.
+
 ---
 
 ## 2. Анти-микс
@@ -122,7 +125,7 @@ staff_func
 | SE–NO 1814-11-04…1905-10-26 | `org_position_additional` `personal_union`; **нет** composition SE↔NO |
 | Kalmar / ЕС как part_of SE | **отказ** (★3.5); уния/членство ≠ composition |
 | moscow ⊂ vladimir / ussr; prussia_duchy ⊂ brandenburg | `org_rel_composition` **`unit`** |
-| brandenburg ⊂ germany | `unit` de_jure · eff 1871-01-18…1947-02-25 (`034`) |
+| brandenburg ⊂ germany | `unit` de_jure · eff 1871-01-18…1947-02-24 (`034`) |
 
 ### 5.1. Листья taxonomy (★3.3)
 

@@ -13,11 +13,11 @@ INSERT INTO org.org (code, note, frm_method, frm_date, trm_method, trm_date)
 VALUES (
     'accept_num_demo',
     'Fixture ★1.8.7: отмена номера без смены имени/формулы. '
-        || 'Не историческое лицо. num=5 [1900-01-01, 1910-01-01); имена живут до trm.',
+        || 'Не историческое лицо. num=5 [1900-01-01, 1910-01-01); имена живут до trm 1919-12-31.',
     '1.0',
     DATE '1900-01-01',
     '0.0.0',
-    DATE '1920-01-01'
+    DATE '1919-12-31'
 )
 ON CONFLICT (code) DO UPDATE
 SET note       = EXCLUDED.note,
@@ -76,3 +76,4 @@ COMMIT;
 -- Ожидание:
 --   1900-01-01 .. 1910-01-01 | 5 | Demoarmee | 5. Demoarmee
 --   1910-01-01 .. 1920-01-01 |   | Demoarmee | Demoarmee
+--   (period_to exclusive; последний день жизни / period_to_inclusive = 1919-12-31)

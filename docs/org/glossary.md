@@ -12,7 +12,7 @@
 |--------|----------|--------|
 | **Суверен** | sovereign | Государство (или иной корневой субъект учёта) как **стабильная сущность**: Япония, Германия, Франция. Смена формулы имени не обязана порождать нового суверена. Жизненный цикл id — см. [sovereign_transformation.md](sovereign_transformation.md). |
 | **Событие трансформации суверена** | sovereign_event | Факт на дату из закрытого перечня (`merge`, `absorb`, `split`, `spin_off`, `convert`, сочетания, `create`, `dissolve`), задающий правопреемство корней учёта. |
-| **Основа имени** | name form | Абстрактный тип **самоназвания** в титуле: республика, королевство, рейх, княжество, герцогство… **Не** государство и не «форма правления». Расширение DAG: [26-1127_name_form_title_tree.md](26-1127_name_form_title_tree.md). |
+| **Основа имени** | name form | Абстрактный тип **самоназвания** в титуле: республика, королевство, рейх, княжество, герцогство, провинция (`province`), округ (`bezirk`), правительственный округ (`regierungsbezirk`), дирекционный округ (`direktionsbezirk`)… **Не** государство и не «форма правления». Админединицы — корень `admin_unit`, рядом со `state`. `regierungsbezirk` и `direktionsbezirk` — разновидности `bezirk`. Расширение DAG: [26-1127_name_form_title_tree.md](26-1127_name_form_title_tree.md). |
 | **Период формулы** | sovereign_name_form | Связь суверена с основой имени на интервале `[valid_from, valid_to]`. Лист в дереве представления. |
 | **Ярлык основы** | name_form_label | Строка основы имени в языке UI: `Staat`, `empire`, `рейх`. |
 | **Полное официальное имя** | org_name (kind=full) | Несводимая строка на языке: «Großdeutsches Reich». Не путать с ярлыком основы. Канон: [26-1127_org_name.md](26-1127_org_name.md). |
@@ -145,7 +145,7 @@
 | **Должность** | `org_position` | Штатная единица под `org_real` (`ord`, `valid_*`). |
 | **Глава / ЕИО** | `org_position_head` | Sole head; UNIQUE на `org_real`; титул — в именах должности. |
 | **Доп. должность / уния** | `org_position_additional` | Связь должностей; v1: `personal_union`. |
-| **Состав** | `org_rel_composition` | Дерево принадлежности аппаратов; type → `org_composition_type`; `layer` de_jure/de_facto. |
+| **Состав** | `org_rel_composition` | Дерево принадлежности аппаратов; type → `org_composition_type`; `layer` de_jure/de_facto. Derived `eff_to` при пустом `valid_to` = последний день жизни участника (ADR 005). |
 | **Слой факта** | `layer` | `de_jure` \| `de_facto` на composition/management; периоды не пересекаются в одном слое. |
 | **Тип состава** | `org_composition_type` | TREE: internal/`unit`, external/`fief`, transit/*; labels по языку; без туннелей. |
 | **Управление** | `org_rel_management` | DAG «from управляет to»; endpoints real\|position. |

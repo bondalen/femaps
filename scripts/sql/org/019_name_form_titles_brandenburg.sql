@@ -119,7 +119,7 @@ FROM (VALUES
     ('brandenburg', 'mark',       '1157-06-11', 'Mark Brandenburg (ребрендинг)'),
     ('brandenburg', 'electorate', '1356-01-10', 'Kurfürstentum; Золотая булла'),
     ('brandenburg', 'kingdom',    '1701-01-18', 'Königreich Preußen (бренд; тот же org)'),
-    ('brandenburg', 'freistaat',  '1918-11-09', 'Freistaat Preußen → trm 1947-02-25')
+    ('brandenburg', 'freistaat',  '1918-11-09', 'Freistaat Preußen → trm 1947-02-24')
 ) AS v(org_code, form_code, valid_from, note)
 JOIN org.org o ON o.code = v.org_code
 JOIN org.name_form nf ON nf.code = v.form_code

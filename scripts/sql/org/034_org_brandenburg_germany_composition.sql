@@ -1,6 +1,6 @@
 -- 034_org_brandenburg_germany_composition.sql
 -- ★3.4: brandenburg ⊂ germany (unit, de_jure).
--- valid_from = germany.frm (1871-01-18); valid_to NULL → eff_to = brandenburg.trm (1947-02-25).
+-- valid_from = germany.frm (1871-01-18); valid_to NULL → eff_to = brandenburg.trm (1947-02-24).
 -- Канон: docs/org/26-1215_org_structure.md · план 0006 · стык 0002/1124 «3.3+».
 -- Требует: 030–033. Не пишет legacy org_rel. Идемпотентно.
 
@@ -17,7 +17,7 @@ SELECT
     DATE '1871-01-18',
     NULL,
     'Бранденбург/Пруссия (берлинское ядро) в составе Германии с провозглашения империи. '
-        || 'eff_to из trm brandenburg (Kontrollratsgesetz Nr. 46, 25.02.1947). '
+        || 'eff_to из trm brandenburg (последний день 24.02.1947; Kontrollratsgesetz Nr. 46 от 25.02.1947). '
         || 'Тип unit (P-3.1); не Absorb. План 0006 ★3.4.'
 FROM org.org p
 CROSS JOIN org.org w

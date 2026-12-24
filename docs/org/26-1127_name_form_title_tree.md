@@ -1,7 +1,7 @@
 # Эскиз расширения `name_form`: дерево **самоназваний** (титульных формул)
 
-**Статус:** seed applied на `maps_db` 2026-11-27 (`019_name_form_titles_brandenburg.sql`); VERIFY brandenburg 965…1947 OK.  
-**SQL:** [`019_name_form_titles_brandenburg.sql`](../../scripts/sql/org/019_name_form_titles_brandenburg.sql).  
+**Статус:** seed applied на `maps_db` 2026-11-27 (`019`); корень `admin_unit` + полки `province` / `bezirk` — `041` 2026-12-24; разновидности округа `regierungsbezirk` / `direktionsbezirk` — `047` 2026-12-24; полка `landesdirektion` снята `052` 2026-12-24.  
+**SQL:** [`019_name_form_titles_brandenburg.sql`](../../scripts/sql/org/019_name_form_titles_brandenburg.sql) · [`041_org_name_form_bezirk.sql`](../../scripts/sql/org/041_org_name_form_bezirk.sql) · [`047_org_name_form_bezirk_varieties.sql`](../../scripts/sql/org/047_org_name_form_bezirk_varieties.sql) · [`052_org_name_form_drop_landesdirektion.sql`](../../scripts/sql/org/052_org_name_form_drop_landesdirektion.sql).  
 **Контур:** ярлыки официального **наименования**, не форма государственного устройства и не ЖЦ (`org_reor_*` / конституция).  
 **Стык:** периоды на `org` — [26-1127_org_name.md](26-1127_org_name.md); канон туннелей v0 — [26-1102_presentation_sketch.md](26-1102_presentation_sketch.md) (ветка empire/reich **сохраняется**).  
 **План:** [26-1124_01_org_lifecycle.md](../development/notes/chats/chat-plan/chat-plan-26-1124-org-lifecycle.md) (покрытие имён `brandenburg` и др.).
@@ -16,7 +16,7 @@
 | Агрегация по предкам DAG: «сколько княжеств на дату», в т.ч. по подвидам | Путать *Großfürstentum* и *Großherzogtum* |
 | Курфюршество ⊂ княжество (*Kur* + *Fürst*) | Вешать марку под княжество |
 
-Существующая ветка `state → empire → reich / kaisertum / …` остаётся для имперских самоназваний; ниже — **параллельные** ветки от `state` для княжеств, герцогств, марок, свободных государств.
+Существующая ветка `state → empire → reich / kaisertum / …` остаётся для имперских самоназваний; ниже — **параллельные** ветки от `state` для княжеств, герцогств, марок, свободных государств. Административные единицы — отдельный корень `admin_unit`, рядом со `state`.
 
 Структурные номера (`1.1.1`) — только UI/эскиз, не PK.
 
@@ -45,6 +45,18 @@ state                          государство / Staat / state
     └─ grand_duchy             великое герцогство / Großherzogtum / grand duchy
 ```
 
+Параллельный корень административных единиц (не под `state`):
+
+```text
+admin_unit                     административная единица / Verwaltungseinheit
+├─ province                    провинция / Provinz / province
+└─ bezirk                      округ / Bezirk / district
+    ├─ regierungsbezirk        правительственный округ / Regierungsbezirk
+    └─ direktionsbezirk        дирекционный округ / Direktionsbezirk
+                               (соседи province; округ не потомок провинции;
+                                Regierungsbezirk / Direktionsbezirk — разновидности округа)
+```
+
 ⋆ `kingdom` в v0 также достижим через `reich → kingdom` (de) и `state → kingdom` (en, ru) — не ломать.
 
 Позже по прецедентам (не в этом эскизе): графства, ландграфства, военные division/panzer, муниципальные arrondissement…
@@ -63,6 +75,11 @@ state                          государство / Staat / state
 | `appanage_principality` | да | Teilfürstentum | appanage principality | удельное княжество |
 | `duchy` | да | Herzogtum | duchy | герцогство |
 | `grand_duchy` | да | Großherzogtum | grand duchy | великое герцогство |
+| `admin_unit` | нет | Verwaltungseinheit | administrative unit | административная единица |
+| `province` | да | Provinz | province | провинция |
+| `bezirk` | да | Bezirk | district | округ |
+| `regierungsbezirk` | да | Regierungsbezirk | government district | правительственный округ |
+| `direktionsbezirk` | да | Direktionsbezirk | directorate district | дирекционный округ |
 
 Уже есть и **не переименовываем:** `state`, `empire`, `reich`, `kaisertum`, `kaiserreich`, `kingdom`, `republic`.
 
@@ -80,6 +97,10 @@ state                          государство / Staat / state
 | `principality` → `appanage_principality` | de, en, ru | Удел как самоназвание |
 | `state` → `duchy` | de, en, ru | Корень «герцогств» |
 | `duchy` → `grand_duchy` | de, en, ru | Baden, Hessen, Luxemburg… |
+| `admin_unit` → `province` | de, en, ru | Провинция; сосед округа |
+| `admin_unit` → `bezirk` | de, en, ru | Округ среднего звена; не потомок `province` и не ветка `state` |
+| `bezirk` → `regierungsbezirk` | de, en, ru | Правительственный округ ⊂ округ |
+| `bezirk` → `direktionsbezirk` | de, en, ru | Дирекционный округ ⊂ округ |
 
 Туннели: при отсутствии метки L обход идёт дальше; правила README §4 не меняем. Уточнение «нужна ли свёртка electorate под principality в en» — при seed UI.
 
@@ -92,6 +113,8 @@ state                          государство / Staat / state
 - периоды `org_name_form`, у которых дата D ∈ `[valid_from, effective_to)`;
 - «княжества» = формула ∈ поддереве `principality` (включая `electorate`, `grand_principality`, `appanage_principality`);
 - «герцогства» = поддерево `duchy` (включая `grand_duchy`);
+- «админединицы» = поддерево `admin_unit` (`province`, `bezirk` и его разновидности; позже `kreis` и др.);
+- «округа» = поддерево `bezirk` (включая `regierungsbezirk`, `direktionsbezirk`);
 - срезы по листьям — по разновидностям самоназвания.
 
 ЖЦ и `part_of` в этот счёт **не** входят.
@@ -122,7 +145,14 @@ state                          государство / Staat / state
 3. Seed `org_name_form` / `org_name` для `brandenburg` (§6).  
 4. Позже: `prussia_duchy` на `duchy`; прочие прецеденты (уделы, великие княжества/герцогства).
 
-Скрипт: **`019` applied**; legacy `sovereign_*` не трогали. de-ярлык удела: `Teilfürstentum`. Метки рёбер: de/en/ru явны.
+Скрипт: **`019` applied**; legacy `sovereign_*` не трогали. de-ярлык удела: `Teilfürstentum`. Метки рёбер: de/en/ru явны.  
+Корень `admin_unit` и полки `province` / `bezirk`: **`041` applied** 2026-12-24 (повтор: снято ошибочное `state` → `bezirk`).  
+Провинция: **`042` applied** 2026-12-24, лицо `brandenburg_province` на `province` (с 1947 — `state`).  
+Округа: **`043` applied** 2026-12-24, Дрезден / Лейпциг / Хемниц / Котбус на `bezirk`.  
+Разновидности округа: **`047` applied** 2026-12-24, полки `regierungsbezirk` / `direktionsbezirk` под `bezirk`.  
+Имена саксонских округов: **`048` applied** 2026-12-24, периоды 1990–2008.  
+Закрытие саксонских округов: **`051` applied** 2026-12-24, `end_simple` 2012-02-29. Пакет `050` снят.  
+Полка `landesdirektion`: **`052` applied** 2026-12-24, снята вместе с лицом органа. Пакет `049` повторно no-op.
 
 ---
 
@@ -130,4 +160,6 @@ state                          государство / Staat / state
 
 - `prussia_duchy` на `duchy` (+ имена провинции).  
 - Нужен ли отдельный `margraviate` vs один `mark`.  
-- Смена «König in/von Preußen» — доп. `org_name` внутри периода `kingdom`.
+- Смена «König in/von Preußen» — доп. `org_name` внутри периода `kingdom`.  
+- Пакет районов к Котбусу — план `0007` ★4.6.2.9.4.
+- Земли 1990 и закрытие бранденбургских округов — план `0007` 4.6.2.15.

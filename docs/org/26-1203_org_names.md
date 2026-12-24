@@ -76,7 +76,7 @@ Half-open **`[valid_from, effective_to)`**.
 
 | Слой | `chain_to` |
 |------|------------|
-| `org_name_form` | `LEAD(valid_from)` по `org_id`, иначе `org.trm_date` |
+| `org_name_form` | `LEAD(valid_from)` по `org_id`, иначе `org.life_exclusive_end(trm_date)` = `trm_date + 1` (ADR 005, `038`) |
 | `org_name` | `LEAD(valid_from)` в `(form, lang, kind)`, иначе конец формы |
 | `org_num` | `LEAD(valid_from)` в форме, иначе конец формы |
 
@@ -110,7 +110,7 @@ effective_to = COALESCE( LEAST(chain_to, valid_to), parent_cap )
 
 Событие в календарный день D → `valid_from = D` у нового облика; последний день прежнего = **D − 1** (inclusive) = **D** (exclusive). Время суток на `DATE` не моделируем.
 
-Дата закрытия лица — тот же последний день жизни: [ADR 005](../project/decisions/005-org-close-date-last-day.md) · [26-1210](26-1210_org_lifecycle_cti.md) §2.1. Пока VIEW кладёт в `effective_to` сам `org.trm_date`, exclusive-конец совпадает с хранимой датой закрытия только до выравнивания потребителей.
+Дата закрытия лица — тот же последний день жизни: [ADR 005](../project/decisions/005-org-close-date-last-day.md) · [26-1210](26-1210_org_lifecycle_cti.md) §2.1. С `038` exclusive-конец жизни = `trm_date + 1`, `period_to_inclusive` последнего периода = `trm_date`.
 
 ---
 
@@ -134,6 +134,12 @@ effective_to = COALESCE( LEAST(chain_to, valid_to), parent_cap )
 | `017`+`019` | `saxon_east` → Separ `brandenburg`; Acqui; `prussia_duchy` ⊂ `brandenburg`; DivisAcqu → `ussr`; 5 периодов формул + имена Brandenburg |
 | `022` | `accept_num_demo` — fixture: num=5 до 1910, имя без смены |
 | `023` | `sweden` — сквозной `kingdom` + sv/en/de/ru; без org_rel ([Sweden.md](../examples/Sweden.md)) |
+| `037` | `saxony` — mark→…→state; separ ← `saxon_east` ([Sachsen](../examples/Sachsen_26-1223.md)) |
+| `042` | `brandenburg_province` — `province` 1815 / 1945, `state` 1947; не путать с `brandenburg` |
+| `043` | округа 1952 на `bezirk`; Хемниц → Карл-Маркс-Штадт 1953 — имена |
+| `047` | полки `regierungsbezirk` / `direktionsbezirk` ⊂ `bezirk` |
+| `048` | саксонские округа: Chemnitz 1990-06-01; Regierungsbezirk 1991-01-01; Direktionsbezirk 2008-08-01 |
+| `051` | саксонские округа: последний день Direktionsbezirk = 2012-02-29 |
 
 Эталон сквозного политонима (`sweden`): один `kingdom` с 1164-08-05; matrix × sv/en/de/ru; `period_to_*` NULL (жив).
 
@@ -145,7 +151,7 @@ effective_to = COALESCE( LEAST(chain_to, valid_to), parent_cap )
 | 1157-06-11 | `mark` | Mark Brandenburg |
 | 1356-01-10 | `electorate` | Kurfürstentum Brandenburg |
 | 1701-01-18 | `kingdom` | Königreich Preußen |
-| 1918-11-09 | `freistaat` | Freistaat Preußen → trm 1947-02-25 |
+| 1918-11-09 | `freistaat` | Freistaat Preußen → trm 1947-02-24 |
 
 ---
 

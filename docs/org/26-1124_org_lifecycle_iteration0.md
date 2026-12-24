@@ -80,7 +80,7 @@
 |---|----------|--------|
 | 1 | DDL: `org`, `org_*_method`, `org_reor_*` + deferred triggers | ✅ `013` на `maps_db` 2026-11-25 |
 | 2 | **convert = same id** (нет `org_reor_trans`) | ✅ док + схема |
-| 3 | Прецедент Absorb: AT→DE (`org_reor_acqui`, `trm_date=1938-03-13`) | ✅ |
+| 3 | Прецедент Absorb: AT→DE (`org_reor_acqui`; закрытие после `040` = `1938-03-12`) | ✅ |
 | 4 | Целостность method↔Reor вариант A | ✅ VERIFY + негатив-сирота |
 | 5 | Нет Membership/occupation в этом DDL | ✅ |
 
@@ -90,7 +90,7 @@
 
 **Календарь (вариант A, 2026-11-26):** `frm_date` / `trm_date` хранятся только как **григорианские** (пролептические) `date`; юлианский/условный исходник — в `note`; пересчёт при вводе. См. ER §4.2.
 
-**Линия Русь (seed `014`, к apply):** `kiev` (1.0 / 862-09-08) → Separ `vladimir` (988-07-01) → Separ `moscow` (1263-11-14); Absorb `vladimir`→`moscow` (1389-05-19); закрытие `kiev` упрощённо Absorb→`moscow` (1793-04-24 гр. = 13.04.1793 юл.). Обсуждение: [26-1125_google_org_chat.md](../archive/chats/26-1125_google_org_chat.md). Class-диаграмму синхронизировать с реляцией — шаг плана 2.4.
+**Линия Русь (seed `014`, к apply):** `kiev` (1.0 / 862-09-08) → Separ `vladimir` (988-07-01) → Separ `moscow` (1263-11-14); Absorb `vladimir`→`moscow` (закрытие после `040`: 1389-05-18); закрытие `kiev` упрощённо Absorb→`moscow` (указ 1793-04-24 гр. = 13.04.1793 юл.; закрытие после `040`: 1793-04-23). Обсуждение: [26-1125_google_org_chat.md](../archive/chats/26-1125_google_org_chat.md). Class-диаграмму синхронизировать с реляцией — шаг плана 2.4.
 
 ---
 
